@@ -5,11 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agent-skillops"
 version = "0.1.0"
-description = "Companion toolkit, runnable AI Agent Skills, and Duckett-style book for AGENT SKILLS: Design, Build, and Ship Reusable AI Capabilities"
+description = "Companion toolkit, runnable AI Agent Skills, and visual engineering handbook for AGENT SKILLS: Design, Build, and Ship Reusable AI Capabilities"
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "Mohammed Alshayeb", email = "mshayeb@gmail.com" }]
 requires-python = ">=3.10"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/mshayeb/agent_skillops"
+Repository = "https://github.com/mshayeb/agent_skillops"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]

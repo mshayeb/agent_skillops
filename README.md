@@ -1,6 +1,9 @@
 # AGENT SKILLS: Design, Build, and Ship Reusable AI Capabilities
 
-A visual, code-first handbook (modeled on Jon Duckett's *HTML & CSS* 3-part, 6-page-type editorial layout) plus a working, `pytest`-verified Python toolkit and runnable Agent Skills library.
+**Author:** Mohammed Alshayeb (<mshayeb@gmail.com>)  
+**Code Repository:** https://github.com/mshayeb/agent_skillops
+
+A visual, code-first engineering handbook plus a working, `pytest`-verified Python toolkit and runnable Agent Skills library.
 
 > Built for technical engineers who want to read fast, skip fluff, and ship real AI Agent Skills from scratch to GitHub, skills marketplaces, and revenue.
 
@@ -10,7 +13,8 @@ A visual, code-first handbook (modeled on Jon Duckett's *HTML & CSS* 3-part, 6-p
 
 | Path | Description |
 | --- | --- |
-| `book/index.html` | Complete 10-chapter visual book (open in any browser, click **Print / Save PDF** for a clean PDF). |
+| `book/agent-skills-handbook.pdf` | Full print-ready PDF edition of the 10-chapter handbook with code repo references. |
+| `book/index.html` | Interactive HTML/CSS edition of the handbook (searchable sidebar + copyable code + PDF export). |
 | `src/skillops/` | Zero-dependency Python library & `skillops` CLI (`validate`, `inspect`, `route`, `run`, `init`, `package`). |
 | `skills/pr-reviewer/` | Runnable PR diff audit skill (catches leaked secrets, debug statements, missing tests). |
 | `skills/db-migration-guard/` | Runnable SQL migration safety linter (catches `DROP TABLE`, table locks, unsafe `NOT NULL`). |
@@ -43,11 +47,11 @@ pytest -v
 python3 examples/demo_run.py
 ```
 
-### 4. Read or export the Duckett-style visual book
-Open `book/index.html` in your browser (or run a local preview server):
+### 4. Read the PDF or HTML visual book
+* **PDF:** Open `book/agent-skills-handbook.pdf` directly in any PDF viewer.
+* **Interactive HTML:** Run a local preview server and open http://127.0.0.1:8000:
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1 --directory book
-# Then visit http://127.0.0.1:8000 and click "Print / Save PDF" to export PDF.
 ```
 
 ---
@@ -66,7 +70,7 @@ skillops inspect skills/release-notes-gen
 
 ### Test skill trigger routing (positive & negative prompts)
 ```bash
-skillops route "Please review this PR git diff before merging" --skills-dir skills
+skillops route "Review this PR git diff before merging" --skills-dir skills
 skillops route "/db-migration-guard inspect migration.sql" --skills-dir skills
 skillops route "Write a poem about coffee" --skills-dir skills
 ```
@@ -113,4 +117,4 @@ cp -r skills/pr-reviewer ~/.agents/skills/
 ---
 
 ## License
-MIT — see [LICENSE](LICENSE).
+MIT — Copyright (c) 2026 Mohammed Alshayeb (<mshayeb@gmail.com>). See [LICENSE](LICENSE).

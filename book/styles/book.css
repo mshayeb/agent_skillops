@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AGENT SKILLS — Jon Duckett-Inspired Editorial & Print Design System
+   AGENT SKILLS — Visual Editorial & Print Design System
    6 Page Archetypes:
      1. Chapter Opener (dark charcoal badge + diagonal color stripe + intro card)
      2. Reference Spread (warm grey #f2f1ef + color-tabbed code box + RESULT box)
@@ -10,7 +10,7 @@
    ========================================================================== */
 
 :root {
-  /* Part Accents (faithful to Duckett's HTML Blue, CSS Pink, Process Grey) */
+  /* 3 Part Accents: Foundations Blue, Building Pink, Shipping Grey */
   --part-blue: #0088cc;
   --part-blue-dark: #006699;
   --part-blue-soft: #e6f4fb;
@@ -23,7 +23,7 @@
   --part-grey-dark: #4b4543;
   --part-grey-soft: #efedeb;
 
-  /* Duckett Surface Palette */
+  /* Editorial Surface Palette */
   --charcoal: #382c32;
   --charcoal-deep: #261e22;
   --page-grey: #f2f1ef;
@@ -65,6 +65,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+a {
+  color: inherit;
+}
+
 /* ---------- Interactive Sidebar Navigation (Screen Only) ---------- */
 .book-shell {
   display: flex;
@@ -102,7 +106,14 @@ body {
 
 .toc-brand-sub {
   font-size: 0.76rem;
-  color: rgba(247, 243, 238, 0.7);
+  color: rgba(247, 243, 238, 0.72);
+  margin: 0 0 8px;
+}
+
+.toc-brand-author {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--teal);
   margin: 0;
 }
 
@@ -178,7 +189,7 @@ body {
   gap: 28px;
 }
 
-/* Individual Duckett Page Spread Card */
+/* Individual Page Spread Card */
 .spread {
   width: 100%;
   max-width: 1040px;
@@ -187,12 +198,15 @@ body {
   border-radius: 3px;
   overflow: hidden;
   position: relative;
-  page-break-after: always;
-  break-after: page;
+  display: flex;
+  flex-direction: column;
 }
 
 .spread-inner {
-  padding: 44px 48px 40px;
+  padding: 36px 46px 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .spread-header {
@@ -200,8 +214,8 @@ body {
   justify-content: space-between;
   align-items: baseline;
   border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 10px;
-  margin-bottom: 26px;
+  padding-bottom: 9px;
+  margin-bottom: 20px;
 }
 
 .spread-kicker {
@@ -218,16 +232,43 @@ body {
   color: var(--ink-muted);
 }
 
+.spread-footer {
+  margin-top: auto;
+  padding: 10px 46px;
+  border-top: 1px solid rgba(43, 38, 40, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+}
+
+.spread-footer a {
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+
+.spread-dark .spread-footer {
+  border-top-color: rgba(255, 255, 255, 0.14);
+  color: rgba(247, 243, 238, 0.7);
+}
+
+.spread-summary .spread-footer {
+  border-top-color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.88);
+}
+
 .spread h2 {
-  font-size: 1.9rem;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   line-height: 1.15;
 }
 
 .spread h3 {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   margin: 0 0 8px;
   text-transform: uppercase;
@@ -235,10 +276,10 @@ body {
 }
 
 .lead {
-  font-size: 1.03rem;
+  font-size: 0.98rem;
   color: var(--ink-muted);
-  margin: 0 0 24px;
-  max-width: 72ch;
+  margin: 0 0 20px;
+  max-width: 78ch;
 }
 
 /* Theme Color Helpers */
@@ -254,9 +295,7 @@ body {
 .spread-cover {
   background: var(--charcoal-deep);
   color: var(--cream);
-  min-height: 540px;
-  display: flex;
-  flex-direction: column;
+  min-height: 580px;
   justify-content: space-between;
 }
 
@@ -271,7 +310,11 @@ body {
 .cover-bars .b3 { background: var(--part-grey); }
 
 .cover-body {
-  padding: 58px 56px 46px;
+  padding: 52px 56px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .cover-eyebrow {
@@ -280,15 +323,15 @@ body {
   text-transform: uppercase;
   color: var(--teal);
   font-weight: 700;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .cover-title {
-  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-size: clamp(2.8rem, 5.8vw, 4.5rem);
   font-weight: 900;
   line-height: 0.96;
   letter-spacing: -0.03em;
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   color: #fff;
 }
 
@@ -298,8 +341,8 @@ body {
   font-weight: 300;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.56em;
-  margin-top: 8px;
+  font-size: 0.54em;
+  margin-top: 10px;
   letter-spacing: 0;
 }
 
@@ -307,22 +350,49 @@ body {
   width: 120px;
   height: 4px;
   background: var(--part-blue);
-  margin: 24px 0;
+  margin: 22px 0;
 }
 
 .cover-desc {
-  font-size: 1.15rem;
-  max-width: 58ch;
-  color: rgba(247, 243, 238, 0.85);
-  margin: 0 0 32px;
+  font-size: 1.08rem;
+  max-width: 62ch;
+  color: rgba(247, 243, 238, 0.86);
+  margin: 0 0 28px;
+}
+
+.cover-author-block {
+  border-left: 4px solid var(--teal);
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 24px;
+  max-width: 560px;
+}
+
+.cover-author-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 3px;
+}
+
+.cover-author-contact {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--teal);
+  margin: 0;
+}
+
+.cover-author-contact a {
+  color: var(--teal);
+  text-decoration: none;
 }
 
 .cover-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 .cover-pill {
@@ -331,17 +401,18 @@ body {
   padding: 6px 12px;
   border-radius: 3px;
   color: var(--cream);
+  text-decoration: none;
 }
 
 .cover-pill strong { color: var(--gold); }
 
 /* ==========================================================================
-   1. CHAPTER OPENER SPREAD (Duckett Signature Dark Square + Diagonal Stripe)
+   1. CHAPTER OPENER SPREAD (Dark Charcoal Badge + Diagonal Color Stripe)
    ========================================================================== */
 .spread-opener {
   display: grid;
-  grid-template-columns: 330px 1fr;
-  min-height: 400px;
+  grid-template-columns: 340px 1fr;
+  min-height: 460px;
 }
 
 .opener-badge {
@@ -355,7 +426,7 @@ body {
   justify-content: space-between;
 }
 
-/* Signature diagonal Duckett stripe */
+/* Signature diagonal chapter accent stripe */
 .opener-badge::before {
   content: "";
   position: absolute;
@@ -434,16 +505,16 @@ body {
 
 .opener-lead {
   font-family: var(--font-serif);
-  font-size: 1.28rem;
+  font-size: 1.24rem;
   line-height: 1.5;
   color: var(--ink);
-  margin: 0 0 22px;
+  margin: 0 0 20px;
 }
 
 .opener-preview {
   background: var(--page-grey);
   border-left: 4px solid var(--accent, var(--part-blue));
-  padding: 16px 18px;
+  padding: 14px 18px;
   border-radius: 2px;
 }
 
@@ -464,6 +535,18 @@ body {
   white-space: pre-wrap;
 }
 
+.opener-repo-link {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.opener-repo-link a {
+  color: var(--accent, var(--part-blue));
+  text-decoration: none;
+}
+
 /* ==========================================================================
    2. REFERENCE SPREAD (Warm Light-Grey + Color-Tabbed Code + RESULT Box)
    ========================================================================== */
@@ -473,8 +556,8 @@ body {
 
 .ref-grid {
   display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 28px;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 24px;
   align-items: start;
 }
 
@@ -483,7 +566,7 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: 3px;
   overflow: hidden;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .code-card-head {
@@ -505,11 +588,11 @@ body {
   display: inline-block;
   background: var(--accent, var(--part-blue));
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 6px 12px;
+  padding: 5px 11px;
 }
 
 .code-tab.result {
@@ -518,7 +601,7 @@ body {
 
 .code-path {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.73rem;
   color: var(--ink-muted);
 }
 
@@ -526,7 +609,7 @@ body {
   background: transparent;
   border: 1px solid var(--border-subtle);
   border-radius: 3px;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -542,13 +625,15 @@ body {
 
 .code-card pre {
   margin: 0;
-  padding: 16px 18px;
+  padding: 13px 16px;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.5;
+  font-size: 0.75rem;
+  line-height: 1.46;
   color: #1f1b1d;
   background: #fff;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .code-card.result-card pre {
@@ -559,20 +644,20 @@ body {
 .margin-notes {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .note-box {
   background: #fff;
   border-top: 3px solid var(--accent, var(--part-blue));
-  padding: 14px 16px;
-  font-size: 0.87rem;
+  padding: 13px 15px;
+  font-size: 0.84rem;
   border-radius: 2px;
 }
 
 .note-box h4 {
-  margin: 0 0 6px;
-  font-size: 0.82rem;
+  margin: 0 0 5px;
+  font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -586,7 +671,7 @@ body {
 
 .note-box code {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   background: var(--page-grey);
   padding: 1px 4px;
   border-radius: 2px;
@@ -602,23 +687,23 @@ body {
 .cols-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
+  gap: 24px;
 }
 
 .cols-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 26px;
+  gap: 24px;
 }
 
 .col-card {
   border-top: 3px solid var(--accent, var(--part-blue));
-  padding-top: 14px;
+  padding-top: 12px;
 }
 
 .col-num {
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: 1.85rem;
   font-weight: 700;
   line-height: 1;
   color: var(--accent, var(--part-blue));
@@ -626,50 +711,58 @@ body {
 }
 
 .col-card p {
-  margin: 0 0 10px;
-  font-size: 0.9rem;
+  margin: 0 0 9px;
+  font-size: 0.88rem;
   color: var(--ink);
 }
 
 .col-card ul {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   padding-left: 18px;
-  font-size: 0.87rem;
+  font-size: 0.84rem;
 }
 
 .col-card li { margin-bottom: 5px; }
 
-/* Clean Comparison / Reference Tables */
-.duckett-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-  margin-top: 16px;
+.col-card code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: var(--page-grey);
+  padding: 1px 4px;
+  border-radius: 2px;
 }
 
-.duckett-table th {
+/* Clean Comparison / Reference Tables */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 14px;
+}
+
+.ref-table th {
   text-align: left;
   background: var(--charcoal);
   color: #fff;
-  padding: 10px 12px;
-  font-size: 0.74rem;
+  padding: 9px 11px;
+  font-size: 0.72rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
-.duckett-table td {
-  padding: 10px 12px;
+.ref-table td {
+  padding: 9px 11px;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: top;
 }
 
-.duckett-table tr:nth-child(even) td {
+.ref-table tr:nth-child(even) td {
   background: #faf9f7;
 }
 
-.duckett-table code {
+.ref-table code {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   background: var(--page-grey);
   padding: 1px 4px;
   border-radius: 2px;
@@ -705,7 +798,7 @@ body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin: 24px 0;
+  margin: 20px 0;
 }
 
 .pipe-step {
@@ -713,7 +806,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-top: 4px solid var(--teal);
   border-radius: 4px;
-  padding: 18px 16px;
+  padding: 16px 15px;
   position: relative;
 }
 
@@ -723,7 +816,7 @@ body {
 
 .pipe-badge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--gold);
   margin-bottom: 6px;
@@ -731,13 +824,13 @@ body {
 
 .pipe-step h4 {
   margin: 0 0 8px;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: #fff;
 }
 
 .pipe-step p {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   color: rgba(247, 243, 238, 0.82);
 }
 
@@ -746,20 +839,19 @@ body {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 14px;
-  margin-top: 24px;
-  position: relative;
+  margin-top: 20px;
 }
 
 .tl-item {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 16px 14px;
+  padding: 15px 13px;
   border-radius: 4px;
 }
 
 .tl-year {
   font-family: var(--font-serif);
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--coral);
   margin-bottom: 4px;
@@ -771,7 +863,7 @@ body {
 .tl-item:nth-child(5) .tl-year { color: #ff8ab5; }
 
 .tl-title {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -781,7 +873,7 @@ body {
 
 .tl-item p {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: rgba(247, 243, 238, 0.82);
 }
 
@@ -789,18 +881,18 @@ body {
 .anatomy-grid {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
-  gap: 24px;
-  margin-top: 20px;
+  gap: 22px;
+  margin-top: 16px;
 }
 
 .anatomy-code {
   background: #1e171a;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 4px;
-  padding: 18px 20px;
+  padding: 16px 18px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.65;
+  font-size: 0.76rem;
+  line-height: 1.6;
   color: #f3efec;
   white-space: pre-wrap;
 }
@@ -813,14 +905,14 @@ body {
 .callout-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .callout {
   background: rgba(255, 255, 255, 0.06);
   border-left: 4px solid var(--coral);
-  padding: 11px 14px;
-  font-size: 0.83rem;
+  padding: 10px 13px;
+  font-size: 0.81rem;
 }
 
 .callout.teal { border-left-color: var(--teal); }
@@ -831,7 +923,7 @@ body {
   display: block;
   color: #fff;
   margin-bottom: 3px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -840,15 +932,15 @@ body {
 .monetize-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .monetize-card {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-top: 4px solid var(--gold);
-  padding: 18px 20px;
+  padding: 16px 18px;
   border-radius: 4px;
 }
 
@@ -859,19 +951,19 @@ body {
 .monetize-card h4 {
   margin: 0 0 6px;
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 .monetize-meta {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   color: var(--gold);
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .monetize-card p {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: rgba(247, 243, 238, 0.84);
 }
 
@@ -881,14 +973,14 @@ body {
 .example-banner {
   background: var(--charcoal);
   color: #fff;
-  padding: 14px 48px;
+  padding: 12px 46px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .example-banner-tag {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -896,7 +988,7 @@ body {
 }
 
 /* ==========================================================================
-   6. SOLID COLOR SUMMARY SPREAD (Duckett Signature Chapter Closer)
+   6. SOLID COLOR SUMMARY SPREAD (Chapter Closer)
    ========================================================================== */
 .spread-summary {
   background: var(--accent, var(--part-blue));
@@ -909,13 +1001,13 @@ body {
 
 .spread-summary .spread-kicker,
 .spread-summary .spread-page-num {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .spread-summary h2 {
   color: #fff;
   font-family: var(--font-serif);
-  font-size: 2.2rem;
+  font-size: 2.1rem;
   margin-bottom: 22px;
 }
 
@@ -925,7 +1017,7 @@ body {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px 32px;
+  gap: 18px 34px;
 }
 
 .summary-list li {
@@ -933,7 +1025,7 @@ body {
   padding-left: 22px;
   font-size: 0.96rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(255, 255, 255, 0.96);
 }
 
 .summary-list li::before {
@@ -942,7 +1034,7 @@ body {
   left: 0;
   top: 1px;
   font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 /* ==========================================================================
@@ -951,40 +1043,45 @@ body {
 .legend-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 18px;
+  gap: 15px;
+  margin-top: 14px;
 }
 
 .legend-card {
   border: 1px solid var(--border-subtle);
   border-radius: 3px;
-  padding: 14px 16px;
+  padding: 13px 15px;
   background: #fff;
 }
 
 .legend-swatch {
   height: 8px;
   border-radius: 2px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .legend-card h4 {
-  margin: 0 0 6px;
-  font-size: 0.88rem;
+  margin: 0 0 5px;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .legend-card p {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   RESPONSIVE & PRINT (Clean PDF Export)
+   RESPONSIVE & PRINT (Crisp Landscape Spread PDF Export)
    ========================================================================== */
-@media (max-width: 1020px) {
+@page {
+  size: 11in 8.5in;
+  margin: 0;
+}
+
+@media screen and (max-width: 1020px) {
   .toc-sidebar { display: none; }
   .book-main { margin-left: 0; padding: 16px; }
   .spread-opener { grid-template-columns: 1fr; }
@@ -995,15 +1092,57 @@ body {
 }
 
 @media print {
-  body { background: #fff; }
+  html, body {
+    background: #fff;
+    width: 11in;
+    margin: 0;
+    padding: 0;
+    font-size: 14.5px;
+  }
   .toc-sidebar, .btn-copy { display: none !important; }
-  .book-main { margin-left: 0; padding: 0; gap: 0; }
+  .book-main {
+    margin-left: 0;
+    padding: 0;
+    gap: 0;
+    display: block;
+  }
   .spread {
+    width: 11in;
+    height: 8.5in;
+    max-width: 11in;
+    min-height: 8.5in;
+    margin: 0;
     box-shadow: none;
     border-radius: 0;
-    max-width: 100%;
-    margin: 0;
+    page-break-after: always;
+    break-after: page;
+    break-inside: avoid;
+    overflow: hidden;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  .spread:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .spread-inner {
+    padding: 28px 42px 18px;
+  }
+  .spread-footer {
+    padding: 9px 42px;
+  }
+  .spread-opener {
+    display: grid;
+    grid-template-columns: 3.45in 1fr;
+  }
+  .ref-grid { grid-template-columns: 1.68fr 1fr; gap: 22px; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .cols-2 { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .pipeline { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .timeline { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .anatomy-grid { grid-template-columns: 1.38fr 1fr; gap: 20px; }
+  .monetize-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .summary-list { grid-template-columns: repeat(2, 1fr); gap: 20px 34px; }
+  .legend-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .code-card pre { font-size: 0.72rem; line-height: 1.42; padding: 11px 14px; }
 }
