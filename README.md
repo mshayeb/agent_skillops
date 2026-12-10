@@ -46,8 +46,8 @@ python3 examples/demo_run.py
 ### 4. Read or export the Duckett-style visual book
 Open `book/index.html` in your browser (or run a local preview server):
 ```bash
-python3 -m http.server 8000 --directory book
-# Then visit http://localhost:8000 and click "Print / Save PDF" to export PDF.
+python3 -m http.server 8000 --bind 127.0.0.1 --directory book
+# Then visit http://127.0.0.1:8000 and click "Print / Save PDF" to export PDF.
 ```
 
 ---

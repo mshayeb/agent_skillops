@@ -43,7 +43,7 @@ def parse_commits(lines: list[str]) -> dict[str, list[str]]:
 
         if match.group("breaking") or "BREAKING CHANGE" in line.upper():
             buckets["breaking"].append(entry)
-        if ctype in ("feat", "fix", "perf", "docs"):
+        elif ctype in ("feat", "fix", "perf", "docs"):
             buckets[ctype].append(entry)
         elif ctype not in ("chore", "ci", "test"):
             buckets["other"].append(entry)

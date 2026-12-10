@@ -56,8 +56,9 @@ def test_release_notes_gen_renders_categorized_markdown():
     output = result.stdout
     assert "# Release v2.0.0" in output
     assert "## Breaking Changes" in output
-    assert "enforce explicit threshold parameter" in output
+    assert output.count("enforce explicit threshold parameter") == 1
     assert "## Features" in output
+    assert "add skillops package command" in output
     assert "## Bug Fixes" in output
     assert "## Performance" in output
     # Maintenance commits (chore) are intentionally excluded from user-facing notes

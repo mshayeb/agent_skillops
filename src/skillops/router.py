@@ -9,13 +9,42 @@ from pathlib import Path
 from .parser import SkillDocument, parse_skill_dir
 
 STOPWORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "for", "from",
-    "how", "i", "if", "in", "into", "is", "it", "me", "my", "not", "of", "on",
-    "or", "our", "please", "run", "should", "that", "the", "this", "to", "use",
-    "user", "want", "when", "with", "you", "your",
+    "a", "about", "after", "all", "also", "an", "and", "any", "are", "as", "at",
+    "be", "before", "by", "can", "do", "during", "for", "from", "get", "how",
+    "i", "if", "in", "into", "is", "it", "just", "make", "me", "more", "my",
+    "new", "not", "of", "on", "only", "or", "our", "over", "please", "run",
+    "should", "since", "some", "that", "the", "this", "to", "under", "use",
+    "user", "using", "want", "when", "with", "within", "without", "you", "your",
+}
+
+SILENT_E_BASES = {
+    "analyz", "creat", "generat", "merg", "packag", "pars", "prepar",
+    "summariz", "updat", "validat", "writ",
 }
 
 TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9_-]*")
+
+
+def _stem(word: str) -> str:
+    """Normalize common English inflections to a single clean canonical stem."""
+    if len(word) <= 3:
+        return word
+    if word.endswith("ing") and len(word) > 5:
+        base = word[:-3]
+        if base in SILENT_E_BASES:
+            return base + "e"
+        if len(base) >= 3 and base[-1] == base[-2]:
+            return base[:-1]
+        return base
+    if word.endswith("er") and len(word) > 5:
+        base = word[:-2]
+        if base in {"review", "lint", "check", "build"}:
+            return base
+        if base == "pars":
+            return "parse"
+    if word.endswith("s") and not word.endswith(("ss", "us", "is")) and len(word) > 3:
+        return word[:-1]
+    return word
 
 
 def _tokenize(text: str) -> set[str]:
@@ -23,14 +52,13 @@ def _tokenize(text: str) -> set[str]:
     expanded: set[str] = set()
     for tok in raw_tokens:
         parts = [p for p in re.split(r"[-_]", tok) if p]
-        for candidate in [tok, *parts]:
-            if len(candidate) > 1 and candidate not in STOPWORDS:
-                # Light stemming for common plurals/gerunds so "migrations" matches "migration"
-                expanded.add(candidate)
-                if candidate.endswith("s") and len(candidate) > 3:
-                    expanded.add(candidate[:-1])
-                if candidate.endswith("ing") and len(candidate) > 5:
-                    expanded.add(candidate[:-3])
+        candidates = parts if len(parts) > 1 else [tok]
+        for candidate in candidates:
+            if len(candidate) <= 1 or candidate in STOPWORDS:
+                continue
+            stemmed = _stem(candidate)
+            if len(stemmed) > 1 and stemmed not in STOPWORDS:
+                expanded.add(stemmed)
     return expanded
 
 

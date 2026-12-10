@@ -15,14 +15,17 @@ def test_discover_and_route_positive_prompts():
         "release-notes-gen",
     }
 
-    pr_matches = route_prompt("Please review this PR git diff before merging", skills)
-    assert pr_matches and pr_matches[0].skill.name == "pr-reviewer"
+    pr_matches = route_prompt("Review this PR git diff before merging", skills)
+    assert [m.skill.name for m in pr_matches] == ["pr-reviewer"]
+    assert "before" not in pr_matches[0].matched_terms
+    assert "merg" not in pr_matches[0].matched_terms
+    assert "merge" in pr_matches[0].matched_terms
 
     mig_matches = route_prompt("Check my SQL migration with ALTER TABLE for locks", skills)
-    assert mig_matches and mig_matches[0].skill.name == "db-migration-guard"
+    assert [m.skill.name for m in mig_matches] == ["db-migration-guard"]
 
     rel_matches = route_prompt("Create Markdown release notes and changelog from commits", skills)
-    assert rel_matches and rel_matches[0].skill.name == "release-notes-gen"
+    assert [m.skill.name for m in rel_matches] == ["release-notes-gen"]
 
 
 def test_route_explicit_slash_command_overrides_scoring():
