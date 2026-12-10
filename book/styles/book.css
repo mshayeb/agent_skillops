@@ -38,7 +38,7 @@
   --cream: #f8fafc;            /* Ice Slate 50 */
 
   /* Typography */
-  --font-sans: "Inter", "SF Pro Display", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Georgia", "Iowan Old Style", "Times New Roman", serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
 
@@ -394,12 +394,12 @@ a {
 .cover-title span {
   display: block;
   color: var(--teal);
-  font-weight: 400;
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-size: 0.44em;
-  margin-top: 12px;
-  letter-spacing: -0.01em;
+  font-weight: 300;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.54em;
+  margin-top: 10px;
+  letter-spacing: 0;
 }
 
 .cover-rule {
@@ -479,11 +479,10 @@ a {
 }
 
 .opener-num {
-  font-family: var(--font-sans);
-  font-size: 5.5rem;
+  font-family: var(--font-serif);
+  font-size: 5.8rem;
   line-height: 0.9;
-  font-weight: 900;
-  letter-spacing: -0.04em;
+  font-weight: 700;
   margin: 14px 0 8px;
   color: #fff;
   position: relative;
@@ -551,12 +550,11 @@ a {
 }
 
 .opener-lead {
-  font-family: var(--font-sans);
-  font-size: 1.22rem;
-  font-weight: 500;
-  line-height: 1.55;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  line-height: 1.5;
   color: var(--ink);
-  margin: 0 0 18px;
+  margin: 0 0 20px;
 }
 
 .opener-preview {
@@ -740,9 +738,9 @@ a {
 }
 
 .col-num {
-  font-family: var(--font-mono);
-  font-size: 1.65rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
   line-height: 1;
   color: var(--accent, var(--part-blue));
   margin-bottom: 6px;
@@ -894,9 +892,9 @@ a {
 }
 
 .tl-year {
-  font-family: var(--font-mono);
-  font-size: 1.4rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
   color: #38bdf8;
   margin-bottom: 4px;
 }
@@ -1056,9 +1054,8 @@ a {
 
 .spread-summary h2 {
   color: #fff;
-  font-family: var(--font-sans);
-  font-size: 2rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
   margin-bottom: 22px;
 }
 
