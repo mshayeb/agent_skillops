@@ -42,9 +42,10 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
-### 3. Run the end-to-end interactive demo
+### 3. Run the end-to-end demo & With-vs-Without Skill comparison
 ```bash
 python3 examples/demo_run.py
+python3 examples/compare_with_vs_without_skill.py
 ```
 
 ### 4. Read the PDF or HTML visual book

@@ -32,6 +32,7 @@
     <div class="toc-group-label blue">Part 1 — Foundations &amp; Using</div>
     <ul class="toc-list">
       <li><a href="#ch1">1. What Is an Agent Skill?</a></li>
+      <li><a href="#ch1-compare">With vs. Without a Skill</a></li>
       <li><a href="#ch2">2. Anatomy of a Skill</a></li>
       <li><a href="#ch3">3. Finding &amp; Using Pre-Built Skills</a></li>
     </ul>
@@ -424,6 +425,81 @@ license: MIT
             <div class="note-box">
               <h4>Verified By pytest</h4>
               <p>Covered in <code>tests/test_skills_execution.py</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="spread-footer">
+        <span>AGENT SKILLS · Design, Build, and Ship Reusable AI Capabilities</span>
+        <span>Code &amp; Tests: <a href="https://github.com/mshayeb/agent_skillops">https://github.com/mshayeb/agent_skillops</a></span>
+      </footer>
+    </section>
+
+    <!-- CHAPTER 1 COMPARISON SPREAD: WITH VS. WITHOUT A SKILL -->
+    <section id="ch1-compare" class="spread spread-reference theme-blue">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 1 — Benchmark: With vs. Without a Skill</span>
+          <span class="spread-page-num">p. 15</span>
+        </div>
+        <h2>Same Task: <span class="accent-text">Without Skill vs. With Skill</span></h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">PYTHON</span>
+                  <span class="code-path">examples/compare_with_vs_without_skill.py</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre>def run_with_skill(prompt: str, diff_path: Path) -&gt; dict[str, object]:
+    skills = discover_skills(SKILLS_DIR)
+    top = route_prompt(prompt, skills)[0].skill
+    proc = run_skill_script(top.path.parent, args=[str(diff_path)])
+    data = json.loads(proc.stdout)
+    return {
+        "routed_skill": top.name,
+        "blockers_found": len(data["blockers"]),
+        "warnings_found": len(data["warnings"]),
+        "risk_score": data["risk_score"],
+        "recommendation": data["recommendation"],
+        "ci_exit_code": proc.returncode,  # 1 blocks unsafe merge
+    }</pre>
+            </div>
+
+            <div class="code-card result-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab result">RESULT</span>
+                  <span class="code-path">python3 examples/compare_with_vs_without_skill.py</span>
+                </div>
+              </div>
+<pre>Metric                | Without Skill (Ad-Hoc)    | With Skill (pr-reviewer)
+-----------------------------------------------------------------------------------
+Routed Skill          | None (generic prompt)     | pr-reviewer
+Blockers Caught       | 0                         | 1 (BLKR-SECRET)
+Warnings Caught       | 0                         | 3 (DEBUG, TODO, NO-TESTS)
+Risk Score            | N/A                       | 81/100
+Recommendation        | LGTM (prose only)         | REQUEST_CHANGES
+CI Gate Exit Code     | 0 (merges leaked secret!) | 1 (blocks unsafe merge)
+Deterministic Output  | No                        | Yes (JSON + exact line numbers)
+Discovery Cost        | Repeat checklist in chat  | ~60t metadata -&gt; ~135t on match</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>Without a Skill</h4>
+              <p>An ad-hoc prompt produces inconsistent prose, misses hardcoded secrets or debug leftovers, and exits <code>0</code>—so unsafe PRs slip straight through CI.</p>
+            </div>
+            <div class="note-box">
+              <h4>With a Skill</h4>
+              <p>Costs only <strong>~60 metadata tokens</strong> until triggered, then runs <code>analyze_diff.py</code> deterministically—flagging <code>BLKR-SECRET</code> on line 13 and blocking merge with exit code <code>1</code>.</p>
+            </div>
+            <div class="note-box">
+              <h4>Run &amp; Verify</h4>
+              <p>Execute <code>python3 examples/compare_with_vs_without_skill.py</code> or verify with <code>pytest tests/test_comparison.py</code>.</p>
             </div>
           </div>
         </div>
