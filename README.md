@@ -3,6 +3,12 @@
 **Author:** Mohammed Alshayeb (<mshayeb@gmail.com>)  
 **Code Repository:** https://github.com/mshayeb/agent_skillops
 
+<p align="center">
+  <a href="https://github.com/mshayeb/agent_skillops">
+    <img src="assets/linkedin-poster.jpg" alt="AGENT SKILLS: Design, Build, and Ship Reusable AI Capabilities" width="420" />
+  </a>
+</p>
+
 A visual, code-first engineering handbook plus a working, `pytest`-verified Python toolkit and runnable Agent Skills library.
 
 > Built for technical engineers who want to read fast, skip fluff, and ship real AI Agent Skills from scratch to GitHub, skills marketplaces, and revenue.
@@ -13,8 +19,9 @@ A visual, code-first engineering handbook plus a working, `pytest`-verified Pyth
 
 | Path | Description |
 | --- | --- |
-| `book/agent-skills-handbook.pdf` | Full print-ready PDF edition of the 10-chapter handbook with code repo references. |
+| `book/agent-skills-handbook.pdf` | Full print-ready PDF edition of the 10-chapter handbook with clickable code repo links. |
 | `book/index.html` | Interactive HTML/CSS edition of the handbook (searchable sidebar + copyable code + PDF export). |
+| `assets/linkedin-poster.pdf` | Clickable LinkedIn launch poster PDF (links directly to `https://github.com/mshayeb/agent_skillops`). |
 | `src/skillops/` | Zero-dependency Python library & `skillops` CLI (`validate`, `inspect`, `route`, `run`, `init`, `package`). |
 | `skills/pr-reviewer/` | Runnable PR diff audit skill (catches leaked secrets, debug statements, missing tests). |
 | `skills/db-migration-guard/` | Runnable SQL migration safety linter (catches `DROP TABLE`, table locks, unsafe `NOT NULL`). |
