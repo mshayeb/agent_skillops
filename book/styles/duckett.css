@@ -1,0 +1,1009 @@
+/* ==========================================================================
+   AGENT SKILLS — Jon Duckett-Inspired Editorial & Print Design System
+   6 Page Archetypes:
+     1. Chapter Opener (dark charcoal badge + diagonal color stripe + intro card)
+     2. Reference Spread (warm grey #f2f1ef + color-tabbed code box + RESULT box)
+     3. Background Spread (clean white + 3-column scannable engineering copy)
+     4. Infographic / Diagram Spread (dark charcoal #382c32 + high-contrast callouts)
+     5. Complete Working Example Spread (full runnable listing + live output)
+     6. Summary Spread (solid full-bleed color page: Blue / Pink / Grey)
+   ========================================================================== */
+
+:root {
+  /* Part Accents (faithful to Duckett's HTML Blue, CSS Pink, Process Grey) */
+  --part-blue: #0088cc;
+  --part-blue-dark: #006699;
+  --part-blue-soft: #e6f4fb;
+
+  --part-pink: #ee3e80;
+  --part-pink-dark: #c42362;
+  --part-pink-soft: #fdebf2;
+
+  --part-grey: #6b6461;
+  --part-grey-dark: #4b4543;
+  --part-grey-soft: #efedeb;
+
+  /* Duckett Surface Palette */
+  --charcoal: #382c32;
+  --charcoal-deep: #261e22;
+  --page-grey: #f2f1ef;
+  --page-white: #ffffff;
+  --ink: #2b2628;
+  --ink-muted: #665e61;
+  --border-subtle: #dcd9d5;
+
+  /* Dark-Spread Diagram Accents */
+  --coral: #ff6b6b;
+  --teal: #38d9c0;
+  --gold: #ffd166;
+  --sky: #5cc8ff;
+  --cream: #f7f3ee;
+
+  /* Typography */
+  --font-sans: "Inter", "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Georgia", "Iowan Old Style", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --sidebar-w: 270px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #e2dfdb;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Interactive Sidebar Navigation (Screen Only) ---------- */
+.book-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.toc-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--charcoal-deep);
+  color: var(--cream);
+  padding: 20px 18px 28px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 50;
+}
+
+.toc-brand {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.toc-brand-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+  color: #fff;
+}
+
+.toc-brand-sub {
+  font-size: 0.76rem;
+  color: rgba(247, 243, 238, 0.7);
+  margin: 0;
+}
+
+.toc-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.btn-print {
+  flex: 1;
+  background: var(--part-pink);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-print:hover {
+  background: var(--part-pink-dark);
+}
+
+.toc-group-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 16px 0 6px;
+  padding-left: 8px;
+  border-left: 3px solid var(--part-grey);
+  color: rgba(247, 243, 238, 0.78);
+}
+
+.toc-group-label.blue { border-left-color: var(--part-blue); color: var(--sky); }
+.toc-group-label.pink { border-left-color: var(--part-pink); color: #ff8ab5; }
+.toc-group-label.grey { border-left-color: #b5aeaa; color: #dcd7d3; }
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li a {
+  display: block;
+  padding: 5px 8px;
+  font-size: 0.81rem;
+  color: rgba(247, 243, 238, 0.86);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+
+.toc-list li a:hover,
+.toc-list li a.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* ---------- Main Book Column ---------- */
+.book-main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 32px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Individual Duckett Page Spread Card */
+.spread {
+  width: 100%;
+  max-width: 1040px;
+  background: var(--page-white);
+  box-shadow: 0 10px 30px rgba(38, 30, 34, 0.14);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  page-break-after: always;
+  break-after: page;
+}
+
+.spread-inner {
+  padding: 44px 48px 40px;
+}
+
+.spread-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 10px;
+  margin-bottom: 26px;
+}
+
+.spread-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.spread-page-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.spread h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  line-height: 1.15;
+}
+
+.spread h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lead {
+  font-size: 1.03rem;
+  color: var(--ink-muted);
+  margin: 0 0 24px;
+  max-width: 72ch;
+}
+
+/* Theme Color Helpers */
+.theme-blue { --accent: var(--part-blue); --accent-dark: var(--part-blue-dark); --accent-soft: var(--part-blue-soft); }
+.theme-pink { --accent: var(--part-pink); --accent-dark: var(--part-pink-dark); --accent-soft: var(--part-pink-soft); }
+.theme-grey { --accent: var(--part-grey); --accent-dark: var(--part-grey-dark); --accent-soft: var(--part-grey-soft); }
+
+.accent-text { color: var(--accent, var(--part-blue)); }
+
+/* ==========================================================================
+   COVER SPREAD
+   ========================================================================== */
+.spread-cover {
+  background: var(--charcoal-deep);
+  color: var(--cream);
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  height: 12px;
+}
+
+.cover-bars .b1 { background: var(--part-blue); }
+.cover-bars .b2 { background: var(--part-pink); }
+.cover-bars .b3 { background: var(--part-grey); }
+
+.cover-body {
+  padding: 58px 56px 46px;
+}
+
+.cover-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.cover-title {
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
+  color: #fff;
+}
+
+.cover-title span {
+  display: block;
+  color: var(--part-pink);
+  font-weight: 300;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.56em;
+  margin-top: 8px;
+  letter-spacing: 0;
+}
+
+.cover-rule {
+  width: 120px;
+  height: 4px;
+  background: var(--part-blue);
+  margin: 24px 0;
+}
+
+.cover-desc {
+  font-size: 1.15rem;
+  max-width: 58ch;
+  color: rgba(247, 243, 238, 0.85);
+  margin: 0 0 32px;
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.cover-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px 12px;
+  border-radius: 3px;
+  color: var(--cream);
+}
+
+.cover-pill strong { color: var(--gold); }
+
+/* ==========================================================================
+   1. CHAPTER OPENER SPREAD (Duckett Signature Dark Square + Diagonal Stripe)
+   ========================================================================== */
+.spread-opener {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  min-height: 400px;
+}
+
+.opener-badge {
+  background: var(--charcoal);
+  color: #fff;
+  padding: 40px 34px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Signature diagonal Duckett stripe */
+.opener-badge::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -70px;
+  width: 190px;
+  height: 190px;
+  background: var(--accent, var(--part-blue));
+  transform: rotate(45deg);
+  opacity: 0.92;
+}
+
+.opener-part-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  position: relative;
+  z-index: 2;
+}
+
+.opener-num {
+  font-family: var(--font-serif);
+  font-size: 5.8rem;
+  line-height: 0.9;
+  font-weight: 700;
+  margin: 14px 0 8px;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.opener-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin: 0 0 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.opener-agenda {
+  list-style: none;
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.88);
+  position: relative;
+  z-index: 2;
+}
+
+.opener-agenda li {
+  margin-bottom: 6px;
+  padding-left: 14px;
+  position: relative;
+}
+
+.opener-agenda li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent, var(--part-blue));
+}
+
+.opener-right {
+  background: var(--page-white);
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.opener-lead {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0 0 22px;
+}
+
+.opener-preview {
+  background: var(--page-grey);
+  border-left: 4px solid var(--accent, var(--part-blue));
+  padding: 16px 18px;
+  border-radius: 2px;
+}
+
+.opener-preview-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent, var(--part-blue));
+  margin-bottom: 6px;
+}
+
+.opener-preview code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+  display: block;
+  white-space: pre-wrap;
+}
+
+/* ==========================================================================
+   2. REFERENCE SPREAD (Warm Light-Grey + Color-Tabbed Code + RESULT Box)
+   ========================================================================== */
+.spread-reference {
+  background: var(--page-grey);
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.code-card {
+  background: #fff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.code-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf9f7;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-right: 10px;
+}
+
+.code-tab-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.code-tab {
+  display: inline-block;
+  background: var(--accent, var(--part-blue));
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+}
+
+.code-tab.result {
+  background: var(--charcoal);
+}
+
+.code-path {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.btn-copy {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.btn-copy:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.code-card pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #1f1b1d;
+  background: #fff;
+}
+
+.code-card.result-card pre {
+  background: #231e20;
+  color: #eef3f2;
+}
+
+.margin-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.note-box {
+  background: #fff;
+  border-top: 3px solid var(--accent, var(--part-blue));
+  padding: 14px 16px;
+  font-size: 0.87rem;
+  border-radius: 2px;
+}
+
+.note-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent, var(--part-blue));
+}
+
+.note-box p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.note-box code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--page-grey);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   3. BACKGROUND SPREAD (Clean White + 3-Column Scannable Engineering Prose)
+   ========================================================================== */
+.spread-background {
+  background: var(--page-white);
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.col-card {
+  border-top: 3px solid var(--accent, var(--part-blue));
+  padding-top: 14px;
+}
+
+.col-num {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent, var(--part-blue));
+  margin-bottom: 6px;
+}
+
+.col-card p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.col-card ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.87rem;
+}
+
+.col-card li { margin-bottom: 5px; }
+
+/* Clean Comparison / Reference Tables */
+.duckett-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-top: 16px;
+}
+
+.duckett-table th {
+  text-align: left;
+  background: var(--charcoal);
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.duckett-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.duckett-table tr:nth-child(even) td {
+  background: #faf9f7;
+}
+
+.duckett-table code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--page-grey);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   4. INFOGRAPHIC / DIAGRAM SPREAD (Dark Charcoal #382c32 + High-Contrast Callouts)
+   ========================================================================== */
+.spread-dark {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+
+.spread-dark .spread-header {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+.spread-dark .spread-kicker,
+.spread-dark .spread-page-num {
+  color: rgba(247, 243, 238, 0.65);
+}
+
+.spread-dark h2 {
+  color: #fff;
+}
+
+.spread-dark .lead {
+  color: rgba(247, 243, 238, 0.78);
+}
+
+/* Pipeline Diagram */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.pipe-step {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 4px solid var(--teal);
+  border-radius: 4px;
+  padding: 18px 16px;
+  position: relative;
+}
+
+.pipe-step.s2 { border-top-color: var(--sky); }
+.pipe-step.s3 { border-top-color: var(--gold); }
+.pipe-step.s4 { border-top-color: var(--coral); }
+
+.pipe-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.pipe-step h4 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  color: #fff;
+}
+
+.pipe-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgba(247, 243, 238, 0.82);
+}
+
+/* Timeline Infographic */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+  position: relative;
+}
+
+.tl-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 16px 14px;
+  border-radius: 4px;
+}
+
+.tl-year {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--coral);
+  margin-bottom: 4px;
+}
+
+.tl-item:nth-child(2) .tl-year { color: var(--gold); }
+.tl-item:nth-child(3) .tl-year { color: var(--teal); }
+.tl-item:nth-child(4) .tl-year { color: var(--sky); }
+.tl-item:nth-child(5) .tl-year { color: #ff8ab5; }
+
+.tl-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.tl-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(247, 243, 238, 0.82);
+}
+
+/* Syntax Anatomy Diagram */
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.anatomy-code {
+  background: #1e171a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #f3efec;
+  white-space: pre-wrap;
+}
+
+.hl-coral { color: var(--coral); font-weight: 700; }
+.hl-teal  { color: var(--teal); font-weight: 700; }
+.hl-gold  { color: var(--gold); font-weight: 700; }
+.hl-sky   { color: var(--sky); font-weight: 700; }
+
+.callout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.callout {
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 4px solid var(--coral);
+  padding: 11px 14px;
+  font-size: 0.83rem;
+}
+
+.callout.teal { border-left-color: var(--teal); }
+.callout.gold { border-left-color: var(--gold); }
+.callout.sky  { border-left-color: var(--sky); }
+
+.callout strong {
+  display: block;
+  color: #fff;
+  margin-bottom: 3px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Monetization 4-Card Grid on Dark Spread */
+.monetize-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.monetize-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 4px solid var(--gold);
+  padding: 18px 20px;
+  border-radius: 4px;
+}
+
+.monetize-card.m2 { border-top-color: var(--teal); }
+.monetize-card.m3 { border-top-color: var(--sky); }
+.monetize-card.m4 { border-top-color: var(--coral); }
+
+.monetize-card h4 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.monetize-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.monetize-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(247, 243, 238, 0.84);
+}
+
+/* ==========================================================================
+   5. COMPLETE WORKING EXAMPLE SPREAD
+   ========================================================================== */
+.example-banner {
+  background: var(--charcoal);
+  color: #fff;
+  padding: 14px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.example-banner-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   6. SOLID COLOR SUMMARY SPREAD (Duckett Signature Chapter Closer)
+   ========================================================================== */
+.spread-summary {
+  background: var(--accent, var(--part-blue));
+  color: #fff;
+}
+
+.spread-summary .spread-header {
+  border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+.spread-summary .spread-kicker,
+.spread-summary .spread-page-num {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.spread-summary h2 {
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  margin-bottom: 22px;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 32px;
+}
+
+.summary-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.summary-list li::before {
+  content: "■";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+   CHEAT SHEETS & LEGEND CARDS
+   ========================================================================== */
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.legend-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 14px 16px;
+  background: #fff;
+}
+
+.legend-swatch {
+  height: 8px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.legend-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.legend-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE & PRINT (Clean PDF Export)
+   ========================================================================== */
+@media (max-width: 1020px) {
+  .toc-sidebar { display: none; }
+  .book-main { margin-left: 0; padding: 16px; }
+  .spread-opener { grid-template-columns: 1fr; }
+  .ref-grid, .cols-3, .cols-2, .pipeline, .timeline, .anatomy-grid, .monetize-grid, .summary-list, .legend-grid {
+    grid-template-columns: 1fr;
+  }
+  .spread-inner { padding: 28px 22px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .toc-sidebar, .btn-copy { display: none !important; }
+  .book-main { margin-left: 0; padding: 0; gap: 0; }
+  .spread {
+    box-shadow: none;
+    border-radius: 0;
+    max-width: 100%;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

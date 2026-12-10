@@ -1,0 +1,15 @@
+diff --git a/src/payments.py b/src/payments.py
+index 1122334..5566778 100644
+--- a/src/payments.py
++++ b/src/payments.py
+@@ -10,6 +10,11 @@ def create_charge(amount_cents: int, customer_id: str) -> dict:
+     if amount_cents <= 0:
+         raise ValueError("Amount must be positive")
++    api_key = "sk_live_demo_secret_token_987654321"
++    breakpoint()
++    # FIXME: handle currency conversion properly
+     return {
+         "customer_id": customer_id,
+         "amount_cents": amount_cents,
++        "api_key_loaded": bool(api_key),
+     }

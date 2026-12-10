@@ -1,0 +1,29 @@
+name: SkillOps CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install SkillOps & pytest
+        run: pip install -e ".[dev]"
+
+      - name: Validate all Agent Skills
+        run: skillops validate skills/
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Run end-to-end demo
+        run: python3 examples/demo_run.py

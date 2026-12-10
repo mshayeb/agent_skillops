@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGENT SKILLS: Design, Build, and Ship Reusable AI Capabilities</title>
+  <link rel="stylesheet" href="styles/duckett.css" />
+</head>
+<body>
+<div class="book-shell">
+
+  <!-- ==================== SIDEBAR TOC (Screen Only) ==================== -->
+  <aside class="toc-sidebar" aria-label="Book Table of Contents">
+    <div class="toc-brand">
+      <p class="toc-brand-title">Agent Skills</p>
+      <p class="toc-brand-sub">Design, Build, and Ship Reusable AI Capabilities</p>
+    </div>
+    <div class="toc-actions">
+      <button id="btn-print-pdf" class="btn-print" type="button">Print / Save PDF</button>
+    </div>
+
+    <div class="toc-group-label">Introduction</div>
+    <ul class="toc-list">
+      <li><a href="#cover">Cover</a></li>
+      <li><a href="#how-to-read">How This Book Works</a></li>
+      <li><a href="#how-agents-load">How Agents Load Skills</a></li>
+      <li><a href="#history">History of Agent Skills</a></li>
+    </ul>
+
+    <div class="toc-group-label blue">Part 1 — Foundations &amp; Using</div>
+    <ul class="toc-list">
+      <li><a href="#ch1">1. What Is an Agent Skill?</a></li>
+      <li><a href="#ch2">2. Anatomy of a Skill</a></li>
+      <li><a href="#ch3">3. Finding &amp; Using Pre-Built Skills</a></li>
+    </ul>
+
+    <div class="toc-group-label pink">Part 2 — Building From Scratch</div>
+    <ul class="toc-list">
+      <li><a href="#ch4">4. Scoping Your First Skill</a></li>
+      <li><a href="#ch5">5. Writing High-Signal SKILL.md</a></li>
+      <li><a href="#ch6">6. Scripts, Templates &amp; Tools</a></li>
+      <li><a href="#ch7">7. Testing &amp; Debugging (pytest)</a></li>
+    </ul>
+
+    <div class="toc-group-label grey">Part 3 — Shipping &amp; Monetizing</div>
+    <ul class="toc-list">
+      <li><a href="#ch8">8. Packaging &amp; Pushing to GitHub</a></li>
+      <li><a href="#ch9">9. Sharing on Skills Marketplaces</a></li>
+      <li><a href="#ch10">10. Making Money from Skills</a></li>
+    </ul>
+
+    <div class="toc-group-label">Reference &amp; Cheat Sheets</div>
+    <ul class="toc-list">
+      <li><a href="#troubleshooting">Troubleshooting Matrix</a></li>
+      <li><a href="#cheatsheets">Quick Reference Cheat Sheets</a></li>
+    </ul>
+  </aside>
+
+  <!-- ==================== MAIN BOOK SPREADS ==================== -->
+  <main class="book-main">
+
+    <!-- COVER SPREAD -->
+    <section id="cover" class="spread spread-cover">
+      <div class="cover-bars">
+        <div class="b1"></div>
+        <div class="b2"></div>
+        <div class="b3"></div>
+      </div>
+      <div class="cover-body">
+        <div class="cover-eyebrow">A Visual, Code-First Handbook for Engineers</div>
+        <h1 class="cover-title">
+          AGENT SKILLS
+          <span>design, build, and ship reusable AI capabilities</span>
+        </h1>
+        <div class="cover-rule"></div>
+        <p class="cover-desc">
+          Skip dense prompt theory. Every chapter pairs real, runnable <code>SKILL.md</code> files,
+          deterministic scripts, and <code>pytest</code>-verified outputs so you can use existing skills,
+          build your own from scratch, push to GitHub, share on marketplaces, and monetize them.
+        </p>
+        <div class="cover-meta">
+          <span class="cover-pill"><strong>REPO:</strong> github.com/mshayeb/agent_skillops</span>
+          <span class="cover-pill"><strong>STANDARD:</strong> Open SKILL.md (Cross-Agent)</span>
+          <span class="cover-pill"><strong>VERIFIED:</strong> pytest + Runnable Demos</span>
+        </div>
+      </div>
+      <div class="cover-bars">
+        <div class="b1"></div>
+        <div class="b2"></div>
+        <div class="b3"></div>
+      </div>
+    </section>
+
+    <!-- HOW THIS BOOK WORKS -->
+    <section id="how-to-read" class="spread spread-background">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Introduction — Visual Guide</span>
+          <span class="spread-page-num">p. 04</span>
+        </div>
+        <h2>How This Book Works</h2>
+        <p class="lead">
+          Modeled on the <strong>90/10 engineering rule</strong>: we focus on the 90% of Agent Skills you use every day
+          and omit the obscure 10%. Every single code listing in this book lives in
+          <code>github.com/mshayeb/agent_skillops</code> and is continuously verified with <code>pytest</code>.
+        </p>
+
+        <div class="legend-grid">
+          <div class="legend-card">
+            <div class="legend-swatch" style="background: var(--charcoal);"></div>
+            <h4>1. Chapter Opener</h4>
+            <p>Dark charcoal badge with diagonal color stripe: Blue (Part 1), Pink (Part 2), or Grey (Part 3).</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-swatch" style="background: var(--page-grey); border: 1px solid #ccc;"></div>
+            <h4>2. Reference Spread</h4>
+            <p>Light-grey page pairing exact code (<code>SKILL.MD</code>, <code>CLI</code>, <code>PYTHON</code>) with real <code>RESULT</code> output.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-swatch" style="background: #fff; border: 1px solid #ccc;"></div>
+            <h4>3. Background Spread</h4>
+            <p>Clean white 3-column layout explaining mental models, trade-offs, and comparison tables.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-swatch" style="background: #382c32;"></div>
+            <h4>4. Dark Infographic</h4>
+            <p>High-contrast syntax anatomy, progressive disclosure architecture, timelines, and business models.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-swatch" style="background: var(--gold);"></div>
+            <h4>5. Working Example</h4>
+            <p>End-of-chapter runnable skill or CLI walkthrough you can execute immediately via <code>skillops</code>.</p>
+          </div>
+          <div class="legend-card">
+            <div class="legend-swatch" style="background: var(--part-blue);"></div>
+            <h4>6. Color Summary</h4>
+            <p>Solid full-bleed color page summarizing each chapter in 6 scannable takeaways.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFOGRAPHIC: HOW AGENTS LOAD SKILLS -->
+    <section id="how-agents-load" class="spread spread-dark">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Introduction — Architecture Infographic</span>
+          <span class="spread-page-num">p. 06</span>
+        </div>
+        <h2>How AI Agents Load Skills (Progressive Disclosure)</h2>
+        <p class="lead">
+          Why don't 50 installed skills destroy your context window? Because modern agents load skills in
+          <strong>four cheap stages</strong>—reading full instructions and executing scripts only when a task matches.
+        </p>
+
+        <div class="pipeline">
+          <div class="pipe-step s1">
+            <div class="pipe-badge">STAGE 1 · ~50 TOKENS</div>
+            <h4>Discover Metadata</h4>
+            <p>At session startup, the agent scans skill folders and reads only YAML <code>name</code> and <code>description</code>.</p>
+          </div>
+          <div class="pipe-step s2">
+            <div class="pipe-badge">STAGE 2 · ROUTING</div>
+            <h4>Match User Intent</h4>
+            <p>User prompt triggers auto-routing (description overlap) or explicit invocation (<code>/pr-reviewer</code>).</p>
+          </div>
+          <div class="pipe-step s3">
+            <div class="pipe-badge">STAGE 3 · ~150 TOKENS</div>
+            <h4>Load SKILL.md</h4>
+            <p>Only the matched skill's Markdown body enters context. Unrelated skills cost zero body tokens.</p>
+          </div>
+          <div class="pipe-step s4">
+            <div class="pipe-badge">STAGE 4 · DETERMINISTIC</div>
+            <h4>Run Scripts &amp; Refs</h4>
+            <p>The agent runs bundled <code>scripts/</code> and reads <code>references/</code> or <code>assets/</code> strictly on demand.</p>
+          </div>
+        </div>
+
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--teal); margin-top: 14px;">
+          TRY IT NOW &rarr; skillops route "Check my SQL migration for ALTER TABLE locks" --skills-dir skills
+        </p>
+      </div>
+    </section>
+
+    <!-- INFOGRAPHIC: SHORT HISTORY & TIMELINE -->
+    <section id="history" class="spread spread-dark">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Introduction — Short History</span>
+          <span class="spread-page-num">p. 08</span>
+        </div>
+        <h2>A Short History of AI Agent Skills</h2>
+        <p class="lead">
+          Skills didn't appear overnight. They evolved as engineers moved from fragile copy-pasted chat prompts to
+          version-controlled, portable capability packages that work across coding agents.
+        </p>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">2022</div>
+            <div class="tl-title">Copy-Paste Prompts</div>
+            <p>Engineers kept ad-hoc prompts in Notion docs and Slack threads. Zero versioning, zero repeatability.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2023</div>
+            <div class="tl-title">Tool &amp; Function Calling</div>
+            <p>Models gained structured JSON tool calls, letting agents invoke shell commands, git, and APIs reliably.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <div class="tl-title">Rules Files &amp; MCP</div>
+            <p><code>.cursorrules</code>, <code>CLAUDE.md</code>, and MCP servers standardized repo guidance and live external tools.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2025</div>
+            <div class="tl-title">Modular SKILL.md</div>
+            <p>Always-on rules bloated context windows. Folder-based <code>SKILL.md</code> introduced progressive disclosure + bundled scripts.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2026</div>
+            <div class="tl-title">Cross-Agent SkillOps</div>
+            <p>Open <code>SKILL.md</code> runs across Claude Code, Codex, Cursor, Gemini CLI, and Antigravity—with registries, CI, and marketplaces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PART 1: FOUNDATIONS & USING SKILLS (BLUE)
+         =================================================================== -->
+
+    <!-- CHAPTER 1 OPENER -->
+    <section id="ch1" class="spread spread-opener theme-blue">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 1 · Foundations &amp; Using</div>
+          <div class="opener-num">1</div>
+          <h2 class="opener-title">What Is an Agent Skill?</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>Why prompts fail at team scale</li>
+          <li>3 real skills you can run today</li>
+          <li>Skills vs. Prompts vs. Rules vs. MCP</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            An <strong>Agent Skill</strong> is a portable folder containing instructions (<code>SKILL.md</code>),
+            optional deterministic scripts, and reference templates that teach an AI coding agent how to execute
+            a specialized engineering workflow reliably—on demand.
+          </p>
+          <p style="font-size: 0.92rem; color: var(--ink-muted);">
+            Think of a Skill as a <strong>runbook + CLI tool packaged for an AI teammate</strong>. Instead of
+            re-explaining your PR review checklist or SQL migration guardrails in every chat, you ship a folder once.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Chapter 1 Runnable Command</div>
+          <code>skillops run skills/pr-reviewer -- examples/sample_pr.diff</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 BACKGROUND: EXAMPLES + COMPARISON -->
+    <section class="spread spread-background theme-blue">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 1 — Concrete Examples &amp; Mental Model</span>
+          <span class="spread-page-num">p. 12</span>
+        </div>
+        <h2>Three Real Skills Included in This Repo</h2>
+        <div class="cols-3">
+          <div class="col-card">
+            <div class="col-num">01</div>
+            <h3>pr-reviewer</h3>
+            <p>Runs <code>analyze_diff.py</code> on a unified git diff to catch leaked API keys, leftover <code>breakpoint()</code> calls, and missing test updates before merging.</p>
+            <p><code>skills/pr-reviewer/SKILL.md</code></p>
+          </div>
+          <div class="col-card">
+            <div class="col-num">02</div>
+            <h3>db-migration-guard</h3>
+            <p>Lints SQL migration scripts for production outages: <code>DROP TABLE</code>, non-concurrent indexes, and unsafe <code>NOT NULL</code> alters.</p>
+            <p><code>skills/db-migration-guard/SKILL.md</code></p>
+          </div>
+          <div class="col-card">
+            <div class="col-num">03</div>
+            <h3>release-notes-gen</h3>
+            <p>Parses Conventional Commits into categorized Markdown release notes using a locked template in <code>assets/release-template.md</code>.</p>
+            <p><code>skills/release-notes-gen/SKILL.md</code></p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 28px;">Skills vs. Prompts vs. Rules vs. MCP</h3>
+        <table class="duckett-table">
+          <thead>
+            <tr>
+              <th>Mechanism</th>
+              <th>When Loaded</th>
+              <th>Best Used For</th>
+              <th>Portable Across Agents?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Chat Prompt</strong></td>
+              <td>Manual copy-paste</td>
+              <td>One-off exploratory tasks</td>
+              <td>Manual only</td>
+            </tr>
+            <tr>
+              <td><strong>Repo Rules</strong> (<code>CLAUDE.md</code>, etc.)</td>
+              <td>Always loaded every turn</td>
+              <td>Global coding style &amp; repo architecture</td>
+              <td>Varies by tool</td>
+            </tr>
+            <tr>
+              <td><strong>MCP Server</strong></td>
+              <td>Always connected process</td>
+              <td>Live API/DB credentials &amp; network access</td>
+              <td>Yes (protocol)</td>
+            </tr>
+            <tr>
+              <td><strong>Agent Skill</strong> (<code>SKILL.md</code>)</td>
+              <td><strong>On-demand (progressive)</strong></td>
+              <td>Repeatable workflows, SOPs, scripts &amp; checklists</td>
+              <td><strong>Yes (plain files)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 REFERENCE SPREAD -->
+    <section class="spread spread-reference theme-blue">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 1 — Reference: Running a Real Skill</span>
+          <span class="spread-page-num">p. 14</span>
+        </div>
+        <h2>Skill In Action: <span class="accent-text">pr-reviewer</span></h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">SKILL.MD</span>
+                  <span class="code-path">skills/pr-reviewer/SKILL.md</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre>---
+name: pr-reviewer
+description: "Audit a pull request git diff for leaked secrets, debug leftovers, risky changes, and missing tests. Use when the user asks to review a PR, inspect a git diff, or check changes before merging. Don't use for writing new features or formatting prose."
+version: 1.0.0
+license: MIT
+---
+
+# PR Diff Reviewer
+
+## Procedure
+1. Run: python3 scripts/analyze_diff.py &lt;path-to-diff&gt;
+2. Review JSON findings (blockers, warnings, risk_score).
+3. Cross-check blockers against references/review-checklist.md.</pre>
+            </div>
+
+            <div class="code-card result-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab result">RESULT</span>
+                  <span class="code-path">skillops run skills/pr-reviewer -- examples/sample_pr.diff</span>
+                </div>
+              </div>
+<pre>{
+  "files_changed": ["src/payments.py"],
+  "added_lines": 4,
+  "risk_score": 81,
+  "recommendation": "REQUEST_CHANGES",
+  "blockers": [
+    { "rule": "BLKR-SECRET", "file": "src/payments.py", "line": 13,
+      "message": "Possible hardcoded secret (Generic API Secret) added in diff." }
+  ],
+  "warnings": [
+    { "rule": "WARN-DEBUG", "line": 14, "message": "Debug statement left in added code." },
+    { "rule": "WARN-TODO",  "line": 15, "message": "Unresolved FIXME/HACK marker." },
+    { "rule": "WARN-NO-TESTS", "line": 0, "message": "Production source files changed without tests." }
+  ]
+}</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>Why Scripts + Markdown?</h4>
+              <p>LLMs are great at explaining <em>why</em> a bug matters, while Python regexes are 100% deterministic at catching secrets and exit-code gating CI.</p>
+            </div>
+            <div class="note-box">
+              <h4>Exit Code Matters</h4>
+              <p><code>analyze_diff.py</code> exits <code>1</code> on <code>REQUEST_CHANGES</code> and <code>0</code> otherwise, so the exact same skill works for both human agents and GitHub Actions.</p>
+            </div>
+            <div class="note-box">
+              <h4>Verified By pytest</h4>
+              <p>Covered in <code>tests/test_skills_execution.py</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 SUMMARY -->
+    <section class="spread spread-summary theme-blue">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 1 — Summary</span>
+          <span class="spread-page-num">p. 16</span>
+        </div>
+        <h2>Summary: What Is an Agent Skill?</h2>
+        <ul class="summary-list">
+          <li>A Skill is a self-contained folder centered on <code>SKILL.md</code> that packages repeatable engineering expertise.</li>
+          <li>Unlike always-on repo rules, skills load on demand via progressive disclosure so they don't bloat context windows.</li>
+          <li>Pair LLM instructions with deterministic scripts when accuracy, linting, or CI exit codes matter.</li>
+          <li>Skills complement MCP servers: MCP provides live API access; Skills teach the agent the workflow and guardrails.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 OPENER -->
+    <section id="ch2" class="spread spread-opener theme-blue">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 1 · Foundations &amp; Using</div>
+          <div class="opener-num">2</div>
+          <h2 class="opener-title">Anatomy of a Skill</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>Standard folder structure</li>
+          <li>YAML frontmatter field breakdown</li>
+          <li>Measuring progressive token savings</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            Every open-standard Agent Skill follows a clean, predictable directory layout so any compatible runtime—and
+            any engineer opening your repository—knows where instructions, scripts, references, and templates live.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Chapter 2 Runnable Command</div>
+          <code>skillops inspect skills/release-notes-gen</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 DARK ANATOMY DIAGRAM -->
+    <section class="spread spread-dark">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 2 — Syntax &amp; Folder Anatomy</span>
+          <span class="spread-page-num">p. 18</span>
+        </div>
+        <h2>Annotated Anatomy of a Skill Folder</h2>
+        <p class="lead">
+          Keep <code>SKILL.md</code> concise (&lt; 500 lines) and push heavy documentation or deterministic code into
+          dedicated subdirectories.
+        </p>
+
+        <div class="anatomy-grid">
+          <div class="anatomy-code"><span class="hl-gold">skills/release-notes-gen/</span>
+├── <span class="hl-coral">SKILL.md</span>                     # Entrypoint: YAML frontmatter + procedure
+├── <span class="hl-teal">scripts/</span>
+│   └── generate_notes.py        # Deterministic CLI helper (zero hallucination)
+├── <span class="hl-sky">references/</span>
+│   └── conventional-commits.md  # Deep spec read only when edge cases appear
+└── <span class="hl-gold">assets/</span>
+    └── release-template.md      # Output boilerplate / static template
+
+<span class="hl-coral">---</span>
+<span class="hl-coral">name:</span> release-notes-gen          <span class="hl-teal"># Required: kebab-case, matches folder name</span>
+<span class="hl-coral">description:</span> "Generate structured Markdown release notes...
+  <span class="hl-gold">Use when preparing a GitHub release...</span>
+  <span class="hl-sky">Don't use for reviewing PR diffs.</span>"
+<span class="hl-coral">version:</span> 1.0.0
+<span class="hl-coral">license:</span> MIT
+<span class="hl-coral">---</span></div>
+
+          <div class="callout-list">
+            <div class="callout">
+              <strong>Frontmatter (Always Indexed)</strong>
+              <code>name</code> and <code>description</code> are the routing contract. Agents read these first (~50 tokens).
+            </div>
+            <div class="callout gold">
+              <strong>Positive Trigger ("Use when...")</strong>
+              Explicitly tell the agent which user requests should activate this skill.
+            </div>
+            <div class="callout sky">
+              <strong>Negative Trigger ("Don't use for...")</strong>
+              Prevents overlapping skills from firing on the wrong prompt (e.g., PR diffs vs. release notes).
+            </div>
+            <div class="callout teal">
+              <strong>scripts/ · references/ · assets/</strong>
+              Loaded only when needed. Keeps token consumption predictable even for complex workflows.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 REFERENCE SPREAD -->
+    <section class="spread spread-reference theme-blue">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 2 — Reference: Inspecting Token Budget</span>
+          <span class="spread-page-num">p. 20</span>
+        </div>
+        <h2>Inspecting a Skill’s Structure &amp; Token Cost</h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">CLI</span>
+                  <span class="code-path">Terminal</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre>skillops inspect skills/release-notes-gen</pre>
+            </div>
+
+            <div class="code-card result-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab result">RESULT</span>
+                  <span class="code-path">stdout (JSON)</span>
+                </div>
+              </div>
+<pre>{
+  "name": "release-notes-gen",
+  "description": "Generate structured Markdown release notes and changelogs...",
+  "sections": ["Release Notes Generator", "Goal", "Procedure", "Guardrails"],
+  "metadata_tokens": 53,
+  "body_tokens": 167,
+  "scripts": ["scripts/generate_notes.py"],
+  "references": ["references/conventional-commits.md"],
+  "assets": ["assets/release-template.md"]
+}</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>53 vs. 167 Tokens</h4>
+              <p>Until a user asks for a changelog, this skill occupies only <strong>53 tokens</strong> in discovery metadata. Multiply that by 30 skills and you save thousands of tokens per turn.</p>
+            </div>
+            <div class="note-box">
+              <h4>Zero-Dependency Parser</h4>
+              <p>Implemented in <code>src/skillops/parser.py</code> and verified in <code>tests/test_parser.py</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 SUMMARY -->
+    <section class="spread spread-summary theme-blue">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 2 — Summary</span>
+          <span class="spread-page-num">p. 22</span>
+        </div>
+        <h2>Summary: Anatomy of a Skill</h2>
+        <ul class="summary-list">
+          <li>Every skill requires a lowercase <code>kebab-case</code> folder name matching frontmatter <code>name</code>.</li>
+          <li>The <code>description</code> field is your trigger API—include both <em>Use when</em> and <em>Don't use for</em> clauses.</li>
+          <li>Put deterministic helpers in <code>scripts/</code>, long docs in <code>references/</code>, and templates in <code>assets/</code>.</li>
+          <li>Use <code>skillops inspect</code> to audit token overhead before adding a skill to a team repo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 OPENER -->
+    <section id="ch3" class="spread spread-opener theme-blue">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 1 · Foundations &amp; Using</div>
+          <div class="opener-num">3</div>
+          <h2 class="opener-title">Finding &amp; Using Pre-Built Skills</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>Where to find trustworthy skills</li>
+          <li>Installing globally vs. per-repo</li>
+          <li>Auto-routing vs. explicit slash invoke</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            Before building from scratch, check if a vetted skill already exists. Learning how to install,
+            audit, and invoke pre-built skills safely lets you upgrade your engineering workflow in minutes.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Chapter 3 Runnable Command</div>
+          <code>python3 examples/demo_run.py</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 BACKGROUND -->
+    <section class="spread spread-background theme-blue">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 3 — Discovery, Install Scopes &amp; Safety</span>
+          <span class="spread-page-num">p. 24</span>
+        </div>
+        <h2>Installing &amp; Auditing Pre-Built Skills</h2>
+        <div class="cols-3">
+          <div class="col-card">
+            <div class="col-num">1</div>
+            <h3>Where To Find Skills</h3>
+            <ul>
+              <li><strong>Official Vendor Repos:</strong> Google, Anthropic, OpenAI, Vercel, Supabase skill repos.</li>
+              <li><strong>Public Registries:</strong> <code>skills.sh</code>, GitHub topic <code>agent-skills</code>, IDE Marketplaces.</li>
+              <li><strong>Team Internal Repos:</strong> Private org git repos containing company SOPs.</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <div class="col-num">2</div>
+            <h3>Global vs. Repo Scope</h3>
+            <p><strong>Global</strong> (e.g., <code>~/.agents/skills/</code>): Personal utilities you want across every project (git helpers, writing polish).</p>
+            <p><strong>Repo-Local</strong> (e.g., <code>.agents/skills/</code> or <code>skills/</code>): Checked into Git so every teammate and CI runner uses the same version.</p>
+          </div>
+          <div class="col-card">
+            <div class="col-num">3</div>
+            <h3>30-Second Security Audit</h3>
+            <ul>
+              <li>Read <code>SKILL.md</code> and every file in <code>scripts/</code> before installing.</li>
+              <li>Reject skills containing <code>curl | bash</code>, hidden credential reads, or prompt overrides.</li>
+              <li>Run <code>skillops validate &lt;skill-dir&gt;</code> automatically.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 REFERENCE + WORKING EXAMPLE -->
+    <section class="spread spread-reference theme-blue">
+      <div class="example-banner">
+        <span class="example-banner-tag">Part 1 Complete Working Example</span>
+        <span style="font-family: var(--font-mono); font-size: 0.78rem;">examples/demo_run.py</span>
+      </div>
+      <div class="spread-inner">
+        <h2>Install, Validate, Route &amp; Execute Pre-Built Skills</h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">CLI</span>
+                  <span class="code-path">Install &amp; Run Skills</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre># 1. Install a skill from GitHub using the open skills CLI
+npx skills add mshayeb/agent_skillops --skill pr-reviewer
+
+# 2. Or clone this repo locally and validate every skill
+skillops validate skills/
+
+# 3. Test automatic vs. explicit routing
+skillops route "Review this PR git diff before merging" --skills-dir skills
+skillops route "/db-migration-guard inspect migration.sql" --skills-dir skills
+
+# 4. Run the full end-to-end demo across all 3 skills
+python3 examples/demo_run.py</pre>
+            </div>
+
+            <div class="code-card result-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab result">RESULT</span>
+                  <span class="code-path">skillops validate &amp; route output</span>
+                </div>
+              </div>
+<pre>[PASS] db-migration-guard (meta~48t / body~123t)
+[PASS] pr-reviewer (meta~60t / body~135t)
+[PASS] release-notes-gen (meta~53t / body~167t)
+
+1. pr-reviewer | mode=AUTO | score=0.990 | terms=diff,git,merge,pr,review | load_cost=~135 tokens
+1. db-migration-guard | mode=EXPLICIT | score=1.000 | terms=/db-migration-guard | load_cost=~123 tokens</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>Auto vs. Explicit</h4>
+              <p>In day-to-day work, just describe your goal naturally—the agent auto-routes. Use <code>/skill-name</code> when you want to force a specific skill deterministically.</p>
+            </div>
+            <div class="note-box">
+              <h4>Built-In Security Gate</h4>
+              <p><code>skillops validate</code> flags <code>SEC001–SEC004</code> (shell piping, <code>rm -rf /</code>, prompt injection, secret exfiltration) before you ever run a skill.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 SUMMARY -->
+    <section class="spread spread-summary theme-blue">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 3 — Summary</span>
+          <span class="spread-page-num">p. 28</span>
+        </div>
+        <h2>Summary: Using Pre-Built Skills</h2>
+        <ul class="summary-list">
+          <li>Install personal workflow skills globally; commit team-critical skills into your repository for version pinning.</li>
+          <li>Always inspect third-party <code>SKILL.md</code> and <code>scripts/</code> files—treat skills like executable dependencies.</li>
+          <li>Invoke skills naturally (auto-routing) or deterministically with explicit <code>/skill-name</code> commands.</li>
+          <li>Run <code>python3 examples/demo_run.py</code> anytime to verify all skills in this repository end-to-end.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PART 2: BUILDING SKILLS FROM SCRATCH (PINK)
+         =================================================================== -->
+
+    <!-- CHAPTER 4 OPENER -->
+    <section id="ch4" class="spread spread-opener theme-pink">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 2 · Building From Scratch</div>
+          <div class="opener-num">4</div>
+          <h2 class="opener-title">Scoping Your First Skill</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>Picking high-ROI tasks to automate</li>
+          <li>Designing sharp trigger descriptions</li>
+          <li>Scaffolding with skillops init</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            The best skills are narrow, repeatable, and verifiable. If a task has clear inputs, concrete guardrails,
+            and a predictable output format, it belongs in a skill.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Chapter 4 Runnable Command</div>
+          <code>skillops init api-contract-check --dir /tmp/my-skills</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 BACKGROUND & REFERENCE -->
+    <section class="spread spread-reference theme-pink">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 4 — Reference: Scaffolding From Scratch</span>
+          <span class="spread-page-num">p. 32</span>
+        </div>
+        <h2>Step 1: Scaffold a Spec-Compliant Skill</h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">CLI</span>
+                  <span class="code-path">Create &amp; Validate New Skill</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre># Generate folder, SKILL.md, scripts/run.py, and references/checklist.md
+skillops init api-contract-check --dir ./my-skills
+
+# Immediately verify spec &amp; security compliance
+skillops validate ./my-skills/api-contract-check</pre>
+            </div>
+
+            <div class="code-card result-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab result">RESULT</span>
+                  <span class="code-path">Generated directory &amp; validation</span>
+                </div>
+              </div>
+<pre>Created skill at: my-skills/api-contract-check
+[PASS] api-contract-check (meta~34t / body~81t)
+
+my-skills/api-contract-check/
+├── SKILL.md
+├── references/checklist.md
+└── scripts/run.py</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>Good Skill Candidates</h4>
+              <p>Changelog generation, PR diff auditing, SQL migration linting, OpenAPI checks, incident postmortem drafting, release tagging.</p>
+            </div>
+            <div class="note-box">
+              <h4>Bad Skill Candidates</h4>
+              <p>"Be a better coder" (too vague—belongs in repo rules) or single-use one-off scripts you'll never run twice.</p>
+            </div>
+            <div class="note-box">
+              <h4>The Trigger Formula</h4>
+              <p><code>&lt;What it does&gt;. Use when &lt;exact signals&gt;. Don't use for &lt;adjacent tasks&gt;.</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 SUMMARY -->
+    <section class="spread spread-summary theme-pink">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 4 — Summary</span>
+          <span class="spread-page-num">p. 34</span>
+        </div>
+        <h2>Summary: Scoping Your First Skill</h2>
+        <ul class="summary-list">
+          <li>One skill = one focused job with verifiable outputs.</li>
+          <li>Treat your YAML <code>description</code> like an API signature: list exact user intents and explicit exclusions.</li>
+          <li>Start every new skill with <code>skillops init &lt;name&gt;</code> so naming, frontmatter, and folder layout start clean.</li>
+          <li>Validate immediately after scaffolding before writing complex logic.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 OPENER -->
+    <section id="ch5" class="spread spread-opener theme-pink">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 2 · Building From Scratch</div>
+          <div class="opener-num">5</div>
+          <h2 class="opener-title">Writing High-Signal SKILL.md</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>The 4-block SKILL.md blueprint</li>
+          <li>Writing crisp imperatives &amp; guardrails</li>
+          <li>Keeping context lean via references/</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            Long, chatty instructions confuse agents and burn tokens. Write <code>SKILL.md</code> like a concise
+            production runbook: <strong>Goal, Procedure, Resources, and Guardrails</strong>.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Chapter 5 Runnable Command</div>
+          <code>skillops run skills/db-migration-guard -- examples/sample_migration_unsafe.sql</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 REFERENCE SPREAD -->
+    <section class="spread spread-reference theme-pink">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 5 — Reference: High-Signal Instructions</span>
+          <span class="spread-page-num">p. 38</span>
+        </div>
+        <h2>Blueprint: <span class="accent-text">db-migration-guard/SKILL.md</span></h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">SKILL.MD</span>
+                  <span class="code-path">skills/db-migration-guard/SKILL.md</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre>---
+name: db-migration-guard
+description: "Check SQL database migration files for destructive DDL, table locks, and zero-downtime hazards before deployment. Use when reviewing SQL migrations, schema changes, or ALTER TABLE scripts. Don't use for read-only SELECT queries or analytics."
+version: 1.0.0
+license: MIT
+---
+
+# Database Migration Guard
+
+## Goal
+Prevent production outages and accidental data loss by auditing SQL migration scripts with deterministic rules before applying them.
+
+## Procedure
+1. Execute: python3 scripts/check_migration.py &lt;migration.sql&gt;
+2. Inspect every HIGH and MEDIUM finding in the returned JSON.
+3. Propose the zero-downtime fix from references/safe-migrations.md.
+
+## Guardrails
+- Never recommend running a HIGH severity migration directly without an expand-and-contract plan.
+- Always distinguish lock hazards from irreversible data loss.</pre>
+            </div>
+
+            <div class="code-card result-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab result">RESULT</span>
+                  <span class="code-path">Unsafe SQL vs. Safe SQL</span>
+                </div>
+              </div>
+<pre># examples/sample_migration_unsafe.sql  (exit code 1)
+safe_to_apply: false | high_severity_count: 1
+- MIG005 [MEDIUM]: ADD COLUMN NOT NULL without DEFAULT fails on non-empty tables.
+- MIG004 [MEDIUM]: CREATE INDEX without CONCURRENTLY locks writes.
+- MIG001 [HIGH]:   Irreversible DROP TABLE detected.
+
+# examples/sample_migration_safe.sql    (exit code 0)
+safe_to_apply: true  | findings: []</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>1. Imperative Steps</h4>
+              <p>Use numbered commands ("Execute", "Inspect", "Propose") rather than vague prose ("It would be helpful if you considered...").</p>
+            </div>
+            <div class="note-box">
+              <h4>2. Explicit Negative Guardrails</h4>
+              <p>Spell out hard stops with <em>Never</em> and <em>Always</em>. Agents follow crisp boundaries far better than implied norms.</p>
+            </div>
+            <div class="note-box">
+              <h4>3. Link, Don't Inline</h4>
+              <p>Keep detailed expand-and-contract SQL recipes in <code>references/safe-migrations.md</code> so the core prompt stays ~123 tokens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 SUMMARY -->
+    <section class="spread spread-summary theme-pink">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 5 — Summary</span>
+          <span class="spread-page-num">p. 40</span>
+        </div>
+        <h2>Summary: Writing High-Signal SKILL.md</h2>
+        <ul class="summary-list">
+          <li>Structure every <code>SKILL.md</code> into four crisp blocks: Goal, Procedure, Resources, and Guardrails.</li>
+          <li>Keep the core body lean (aim for 100–500 tokens); offload long specs to <code>references/</code>.</li>
+          <li>Use explicit <em>Never</em> / <em>Always</em> guardrails for safety-critical decisions.</li>
+          <li>Verify every relative Markdown link exists—broken links fail <code>skillops validate</code> (<code>LINK001</code>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 OPENER -->
+    <section id="ch6" class="spread spread-opener theme-pink">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 2 · Building From Scratch</div>
+          <div class="opener-num">6</div>
+          <h2 class="opener-title">Scripts, Templates &amp; Tools</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>LLM reasoning vs. deterministic code</li>
+          <li>Bundling output templates in assets/</li>
+          <li>Capstone: release-notes-gen</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            Never ask an LLM to parse regexes, count lines, or memorize formatting boilerplate when a 60-line Python
+            script and a Markdown template can do it instantaneously with zero hallucination.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Chapter 6 Runnable Command</div>
+          <code>skillops run skills/release-notes-gen -- examples/sample_commits.txt --version v1.0.0</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 REFERENCE SPREAD -->
+    <section class="spread spread-reference theme-pink">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 6 — Reference: Deterministic Scripts + Templates</span>
+          <span class="spread-page-num">p. 44</span>
+        </div>
+        <h2>Capstone Skill: <span class="accent-text">release-notes-gen</span></h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">ASSET</span>
+                  <span class="code-path">skills/release-notes-gen/assets/release-template.md</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre># Release {{VERSION}}
+
+## Breaking Changes
+{{BREAKING}}
+
+## Features
+{{FEATURES}}
+
+## Bug Fixes
+{{FIXES}}
+
+## Performance
+{{PERF}}</pre>
+            </div>
+
+            <div class="code-card result-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab result">RESULT</span>
+                  <span class="code-path">skillops run skills/release-notes-gen -- examples/sample_commits.txt --version v2.0.0</span>
+                </div>
+              </div>
+<pre># Release v2.0.0
+
+## Breaking Changes
+- **router:** enforce explicit threshold parameter on route_prompt (`a1b2c3d`)
+
+## Features
+- **router:** enforce explicit threshold parameter on route_prompt (`a1b2c3d`)
+- **cli:** add skillops package command for marketplace manifests (`b2c3d4e`)
+
+## Bug Fixes
+- **parser:** handle folded YAML block scalars without trailing newline (`c3d4e5f`)
+
+## Performance
+- **router:** pre-tokenize skill descriptions for faster discovery (`d4e5f6a`)</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>Split Responsibilities</h4>
+              <p><strong>Script does:</strong> Parse commits, exclude <code>chore/ci</code> noise, preserve exact SHAs, fill template.<br/><strong>Agent does:</strong> Choose the version bump, draft an executive intro, and open the GitHub Release.</p>
+            </div>
+            <div class="note-box">
+              <h4>Zero External Dependencies</h4>
+              <p>Writing helper scripts using only Python's stdlib means your skill runs out-of-the-box in any developer's sandbox without <code>pip install</code> friction.</p>
+            </div>
+            <div class="note-box">
+              <h4>Wiring MCP Tools</h4>
+              <p>Need live Jira, GitHub, or Cloud data? Reference the MCP tool name right inside <code>SKILL.md</code>'s Procedure block and pass its output to your local script.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 SUMMARY -->
+    <section class="spread spread-summary theme-pink">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 6 — Summary</span>
+          <span class="spread-page-num">p. 46</span>
+        </div>
+        <h2>Summary: Scripts, Templates &amp; Tools</h2>
+        <ul class="summary-list">
+          <li>Offload parsing, linting, scoring, and formatting to deterministic scripts under <code>scripts/</code>.</li>
+          <li>Prefer standard-library Python or POSIX shell so your skill runs reliably inside restricted sandboxes.</li>
+          <li>Store output contracts and boilerplates in <code>assets/</code> so every run produces uniform structure.</li>
+          <li>Combine MCP servers (live state) + Skills (SOP &amp; scripts) for full production automation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 OPENER -->
+    <section id="ch7" class="spread spread-opener theme-pink">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 2 · Building From Scratch</div>
+          <div class="opener-num">7</div>
+          <h2 class="opener-title">Testing &amp; Debugging (pytest)</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>Trigger tests (positive &amp; negative)</li>
+          <li>Unit testing scripts &amp; security lint</li>
+          <li>Running the full pytest suite</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            Untested skills silently rot—descriptions drift, regexes miss edge cases, and links break. Treat skills
+            like production software: verify parsing, routing, security, and script execution with <code>pytest</code>.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Chapter 7 Runnable Command</div>
+          <code>pytest -v</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 REFERENCE + EXAMPLE -->
+    <section class="spread spread-reference theme-pink">
+      <div class="example-banner">
+        <span class="example-banner-tag">Part 2 Complete Working Test Suite</span>
+        <span style="font-family: var(--font-mono); font-size: 0.78rem;">tests/test_router.py · tests/test_validator.py</span>
+      </div>
+      <div class="spread-inner">
+        <h2>Testing Triggers, Execution &amp; Security With <span class="accent-text">pytest</span></h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">PYTHON</span>
+                  <span class="code-path">tests/test_router.py</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre>def test_discover_and_route_positive_prompts():
+    skills = discover_skills(REPO_ROOT / "skills")
+    pr = route_prompt("Please review this PR git diff before merging", skills)
+    assert pr and pr[0].skill.name == "pr-reviewer"
+
+    mig = route_prompt("Check my SQL migration with ALTER TABLE for locks", skills)
+    assert mig and mig[0].skill.name == "db-migration-guard"
+
+def test_route_unrelated_prompt_does_not_false_trigger():
+    skills = discover_skills(REPO_ROOT / "skills")
+    assert route_prompt("Write a poem about mountain weather", skills) == []
+    assert route_prompt("Run a read-only SELECT analytics query on orders", skills) == []</pre>
+            </div>
+
+            <div class="code-card result-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab result">RESULT</span>
+                  <span class="code-path">pytest -v (real test run)</span>
+                </div>
+              </div>
+<pre>tests/test_cli_and_demo.py::test_end_to_end_demo_script              PASSED
+tests/test_parser.py::test_parse_skill_dir_discovers_subdirectories  PASSED
+tests/test_router.py::test_discover_and_route_positive_prompts       PASSED
+tests/test_router.py::test_route_unrelated_prompt_does_not_false...  PASSED
+tests/test_scaffolder_and_packager.py::test_scaffold_validate_run... PASSED
+tests/test_skills_execution.py::test_pr_reviewer_flags_secret...     PASSED
+tests/test_validator.py::test_all_bundled_skills_pass_validation     PASSED
+tests/test_book_integrity.py::test_book_references_valid_files       PASSED
+======================== all tests passed in &lt; 1s ========================</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>The 4 Test Layers</h4>
+              <p><strong>1. Spec &amp; Security:</strong> <code>validate_skill_dir()</code><br/>
+                 <strong>2. Routing:</strong> Positive + negative prompts<br/>
+                 <strong>3. Execution:</strong> Run real scripts on fixtures<br/>
+                 <strong>4. Packaging:</strong> Round-trip <code>init</code> &rarr; <code>package</code></p>
+            </div>
+            <div class="note-box">
+              <h4>Real Bug Caught Here</h4>
+              <p>During development of this very repo, <code>test_pr_reviewer_flags_secret_debug_and_missing_tests</code> caught a broken <code>\b</code> regex boundary around <code>breakpoint()</code> in <code>analyze_diff.py</code> before it ever shipped.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 SUMMARY -->
+    <section class="spread spread-summary theme-pink">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 7 — Summary</span>
+          <span class="spread-page-num">p. 50</span>
+        </div>
+        <h2>Summary: Testing &amp; Debugging Skills</h2>
+        <ul class="summary-list">
+          <li>Always write both <strong>positive trigger tests</strong> (activates when expected) and <strong>negative tests</strong> (stays quiet on unrelated tasks).</li>
+          <li>Execute every bundled script in <code>pytest</code> against realistic fixtures (both safe and failing inputs).</li>
+          <li>Automate security pattern scanning so unsafe shell commands or prompt-injection text never slip into a PR.</li>
+          <li>Fast, zero-network unit tests let you run the full suite in under 1 second on every commit.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PART 3: SHIPPING, SHARING & MONETIZING (GREY)
+         =================================================================== -->
+
+    <!-- CHAPTER 8 OPENER -->
+    <section id="ch8" class="spread spread-opener theme-grey">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 3 · Shipping &amp; Monetizing</div>
+          <div class="opener-num">8</div>
+          <h2 class="opener-title">Packaging &amp; Pushing to GitHub</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>Repo layout &amp; developer-first README</li>
+          <li>CI validation with GitHub Actions</li>
+          <li>Tagging releases &amp; pushing cleanly</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            GitHub is the primary distribution backbone for Agent Skills. A clean repo layout, a 10-second install
+            command in your <code>README.md</code>, and automated CI checks separate trusted skills from throwaway gists.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Chapter 8 Runnable Command</div>
+          <code>skillops package skills/release-notes-gen --out dist</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 REFERENCE SPREAD -->
+    <section class="spread spread-reference theme-grey">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 8 — Reference: CI, Packaging &amp; GitHub Release</span>
+          <span class="spread-page-num">p. 54</span>
+        </div>
+        <h2>From Local Folder to Tagged GitHub Release</h2>
+        <div class="ref-grid">
+          <div>
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">YAML</span>
+                  <span class="code-path">.github/workflows/ci.yml</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre>name: SkillOps CI
+on: [push, pull_request]
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: skillops validate skills/
+      - run: pytest -v
+      - run: python3 examples/demo_run.py</pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-card-head">
+                <div class="code-tab-group">
+                  <span class="code-tab">CLI</span>
+                  <span class="code-path">Package, Commit, Tag &amp; Push to GitHub</span>
+                </div>
+                <button class="btn-copy" type="button">Copy</button>
+              </div>
+<pre># 1. Validate and emit marketplace manifest
+skillops package skills/release-notes-gen --out dist
+
+# 2. Commit &amp; push to GitHub
+git add .
+git commit -m "feat: release v0.1.0 agent skills pack"
+git branch -M main
+git push -u origin main
+
+# 3. Create a SemVer tag so users can pin versions
+git tag -a v0.1.0 -m "Initial release of Agent SkillOps"
+git push origin v0.1.0</pre>
+            </div>
+          </div>
+
+          <div class="margin-notes">
+            <div class="note-box">
+              <h4>Single vs. Multi-Skill Repo</h4>
+              <p>Keep 3–10 related skills under a top-level <code>skills/</code> directory (just like <code>agent_skillops</code>) so installers can pick individual skills via <code>--skill &lt;name&gt;</code>.</p>
+            </div>
+            <div class="note-box">
+              <h4>README Must-Haves</h4>
+              <p>1. One-line install command<br/>2. Before/after sample output<br/>3. Exact <code>pytest</code> &amp; demo commands<br/>4. License (MIT for open source; Commercial for paid packs).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 SUMMARY -->
+    <section class="spread spread-summary theme-grey">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 8 — Summary</span>
+          <span class="spread-page-num">p. 56</span>
+        </div>
+        <h2>Summary: Packaging &amp; Pushing to GitHub</h2>
+        <ul class="summary-list">
+          <li>Organize multi-skill repositories under a clean <code>skills/&lt;skill-name&gt;/SKILL.md</code> tree.</li>
+          <li>Gate every push and PR with GitHub Actions running <code>skillops validate</code> and <code>pytest</code>.</li>
+          <li>Use SemVer Git tags (<code>v1.0.0</code>) so teams can pin skill behavior without surprise regressions.</li>
+          <li>Run <code>skillops package</code> to generate a machine-readable JSON manifest and install snippet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 OPENER -->
+    <section id="ch9" class="spread spread-opener theme-grey">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 3 · Shipping &amp; Monetizing</div>
+          <div class="opener-num">9</div>
+          <h2 class="opener-title">Sharing on Skills Marketplaces</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>Publishing to skills.sh &amp; registries</li>
+          <li>Skill SEO: getting engineers to adopt</li>
+          <li>Internal company distribution</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            Pushing to GitHub is step one. Getting discovered by thousands of developers requires listing your
+            skill where engineers search—and showing concrete proof that it works in under 15 seconds.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">One-Line Install Snippet</div>
+          <code>npx skills add mshayeb/agent_skillops --skill release-notes-gen</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 BACKGROUND & REFERENCE -->
+    <section class="spread spread-background theme-grey">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 9 — Distribution Channels &amp; Skill SEO</span>
+          <span class="spread-page-num">p. 60</span>
+        </div>
+        <h2>Where &amp; How to Share Your Skills</h2>
+        <div class="cols-3">
+          <div class="col-card">
+            <div class="col-num">1</div>
+            <h3>Public Registries</h3>
+            <ul>
+              <li><strong>skills.sh / Open Registries:</strong> Indexes public GitHub repos containing valid <code>SKILL.md</code> files automatically once installed or submitted.</li>
+              <li><strong>IDE &amp; Agent Marketplaces:</strong> Bundle related skills + optional MCP server into a signed plugin manifest.</li>
+              <li><strong>GitHub Topics:</strong> Tag your repo with <code>agent-skills</code>, <code>skill-md</code>, <code>ai-agents</code>, <code>claude-code</code>, <code>codex</code>.</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <div class="col-num">2</div>
+            <h3>Skill SEO Checklist</h3>
+            <ul>
+              <li><strong>Obvious Name:</strong> <code>db-migration-guard</code> beats <code>magic-sql-helper</code>.</li>
+              <li><strong>Proof in README:</strong> Show the exact input diff/SQL and exact agent output side-by-side.</li>
+              <li><strong>CI Badge + Tests:</strong> Engineers trust skills that prove they pass <code>pytest</code>.</li>
+              <li><strong>Short Demo Clip:</strong> A 20-second terminal recording drives 3&times; higher installs.</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <div class="col-num">3</div>
+            <h3>Private Team Distribution</h3>
+            <ul>
+              <li>Host an internal <code>company-agent-skills</code> repo with CODEOWNERS review.</li>
+              <li>Commit repo-specific skills directly inside <code>.agents/skills/</code> for zero-setup onboarding.</li>
+              <li>Publish an internal changelog when skill guardrails change.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-card" style="margin-top: 24px;">
+          <div class="code-card-head">
+            <div class="code-tab-group">
+              <span class="code-tab">JSON</span>
+              <span class="code-path">dist/release-notes-gen.manifest.json (emitted by skillops package)</span>
+            </div>
+            <button class="btn-copy" type="button">Copy</button>
+          </div>
+<pre>{
+  "schema_version": "1.0",
+  "name": "release-notes-gen",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/mshayeb/agent_skillops",
+  "install_command": "npx skills add mshayeb/agent_skillops --skill release-notes-gen",
+  "tokens": { "metadata": 53, "body": 167, "total": 220 }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 SUMMARY -->
+    <section class="spread spread-summary theme-grey">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 9 — Summary</span>
+          <span class="spread-page-num">p. 62</span>
+        </div>
+        <h2>Summary: Sharing on Skills Websites</h2>
+        <ul class="summary-list">
+          <li>Add GitHub topics (<code>agent-skills</code>, <code>skill-md</code>) and submit to public registries like <code>skills.sh</code> and curated awesome lists.</li>
+          <li>Put a copyable one-line install command and a real before/after output at the top of your README.</li>
+          <li>Package multi-skill suites as plugins when targeting IDE/Agent Marketplaces.</li>
+          <li>For teams, distribute via private Git repos with CODEOWNERS and automated CI validation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 OPENER -->
+    <section id="ch10" class="spread spread-opener theme-grey">
+      <div class="opener-badge">
+        <div>
+          <div class="opener-part-tag">Part 3 · Shipping &amp; Monetizing</div>
+          <div class="opener-num">10</div>
+          <h2 class="opener-title">Making Money from Skills</h2>
+        </div>
+        <ul class="opener-agenda">
+          <li>4 proven monetization models</li>
+          <li>Pricing &amp; IP protection strategy</li>
+          <li>Step-by-step launch playbook</li>
+        </ul>
+      </div>
+      <div class="opener-right">
+        <div>
+          <p class="opener-lead">
+            Plain Markdown is easy to copy—so how do engineers actually build real revenue from Agent Skills?
+            By selling <strong>curated domain packs, updates, API-backed intelligence, and custom team integration</strong>.
+          </p>
+        </div>
+        <div class="opener-preview">
+          <div class="opener-preview-label">Core Monetization Principle</div>
+          <code>Open SKILL.md for adoption &rarr; Monetize proprietary packs, hosted APIs, or enterprise SLAs.</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 DARK INFOGRAPHIC: 4 MONETIZATION MODELS -->
+    <section class="spread spread-dark">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 10 — Monetization Architecture Infographic</span>
+          <span class="spread-page-num">p. 66</span>
+        </div>
+        <h2>Four Proven Ways to Make Money from Agent Skills</h2>
+        <p class="lead">
+          Choose the model that matches your leverage: solo creator (Models 1–2), SaaS builder (Model 3), or senior
+          consultant/agency (Model 4).
+        </p>
+
+        <div class="monetize-grid">
+          <div class="monetize-card m1">
+            <div class="monetize-meta">MODEL 1 · $29–$199 ONE-TIME OR ANNUAL</div>
+            <h4>Paid Niche Skill Packs</h4>
+            <p>Bundle 10–25 battle-tested skills + scripts + eval suites for a high-value vertical (e.g., HIPAA Compliance Pack, Terraform FinOps Pack, iOS App Store Launch Pack). Sell via Gumroad, Lemon Squeezy, or Stripe granting private GitHub repo access.</p>
+          </div>
+          <div class="monetize-card m2">
+            <div class="monetize-meta">MODEL 2 · FREE CORE + PAID PRO TEAM TIER</div>
+            <h4>Open-Core / Freemium</h4>
+            <p>Ship 1–3 high-craft open-source skills on GitHub (like <code>pr-reviewer</code>) to earn stars, trust, and marketplace traffic. Monetize the Pro Pack (org policies, CI dashboards, Slack/Jira bridges, team seat licenses).</p>
+          </div>
+          <div class="monetize-card m3">
+            <div class="monetize-meta">MODEL 3 · $19–$299/MO RECURRING SAAS</div>
+            <h4>API / SaaS-Backed Skills (Strongest IP)</h4>
+            <p>Distribute a <strong>free</strong> open-source <code>SKILL.md</code> wrapper whose script calls your authenticated HTTPS API (proprietary datasets, security CVE DB, cloud cost models, GPU pipelines). Users install free; your API key meters usage.</p>
+          </div>
+          <div class="monetize-card m4">
+            <div class="monetize-meta">MODEL 4 · $3K–$25K PER ENGAGEMENT</div>
+            <h4>Enterprise Custom Skill Engineering</h4>
+            <p>Turn a company's messy Confluence runbooks, deployment SOPs, and compliance reviews into tested internal Agent Skills with <code>pytest</code> evals and CI gates. Highest immediate revenue with zero audience required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 BACKGROUND: LAUNCH & IP PROTECTION -->
+    <section class="spread spread-background theme-grey">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 10 — Execution: Pricing, IP &amp; Launch</span>
+          <span class="spread-page-num">p. 68</span>
+        </div>
+        <h2>IP Boundaries &amp; 5-Step Launch Playbook</h2>
+        <div class="cols-3">
+          <div class="col-card">
+            <div class="col-num">1</div>
+            <h3>Protect What Matters</h3>
+            <p>Never assume a <code>SKILL.md</code> file stays secret once downloaded. Put <strong>workflow ergonomics</strong> in <code>SKILL.md</code>, and put <strong>proprietary data, models, or heavy compute</strong> behind an API key or commercial team license.</p>
+          </div>
+          <div class="col-card">
+            <div class="col-num">2</div>
+            <h3>License Explicitly</h3>
+            <ul>
+              <li><strong>MIT / Apache 2.0:</strong> Open-source lead magnets &amp; API wrappers.</li>
+              <li><strong>Commercial Seat License:</strong> Paid packs (e.g., 1 dev seat vs. 10-seat team license vs. unlimited org license).</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <div class="col-num">3</div>
+            <h3>5-Step Launch Sequence</h3>
+            <ul>
+              <li>Ship 1 free flagship skill on GitHub with passing CI.</li>
+              <li>Post a concrete before/after thread &amp; 20s terminal demo.</li>
+              <li>List on <code>skills.sh</code> and marketplace catalogs.</li>
+              <li>Add a "Pro Pack / Hosted API" link in your README.</li>
+              <li>Iterate monthly based on real GitHub Issues.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 SUMMARY -->
+    <section class="spread spread-summary theme-grey">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Chapter 10 — Summary</span>
+          <span class="spread-page-num">p. 70</span>
+        </div>
+        <h2>Summary: Making Money from Agent Skills</h2>
+        <ul class="summary-list">
+          <li>Don't sell generic prompts—sell verified engineering outcomes backed by scripts, evals, and updates.</li>
+          <li>Use free open-source skills as your distribution engine for paid Pro Packs or team licenses.</li>
+          <li>For defensible recurring revenue, distribute a free <code>SKILL.md</code> client backed by your metered SaaS API.</li>
+          <li>Enterprise custom skill packs + <code>pytest</code> eval suites offer the fastest path to high-ticket consulting revenue.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BACK MATTER: TROUBLESHOOTING & QUICK REFERENCE CHEAT SHEETS
+         =================================================================== -->
+
+    <!-- TROUBLESHOOTING MATRIX -->
+    <section id="troubleshooting" class="spread spread-background">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Back Matter — Troubleshooting Guide</span>
+          <span class="spread-page-num">p. 72</span>
+        </div>
+        <h2>Troubleshooting Matrix</h2>
+        <table class="duckett-table">
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Likely Cause</th>
+              <th>Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Agent never triggers the skill</td>
+              <td>Vague <code>description</code> missing user vocabulary or trigger cues.</td>
+              <td>Add explicit <code>Use when...</code> phrases + <code>triggers:</code> list, then verify with <code>skillops route</code>.</td>
+            </tr>
+            <tr>
+              <td>Skill triggers on wrong tasks</td>
+              <td>Overly broad keywords ("code", "help", "check") without exclusions.</td>
+              <td>Add <code>Don't use for...</code> to <code>description</code> and add a negative test in <code>tests/test_router.py</code>.</td>
+            </tr>
+            <tr>
+              <td><code>skillops validate</code> fails with <code>SPEC002</code></td>
+              <td>Skill name has spaces, underscores, or uppercase letters.</td>
+              <td>Rename folder and frontmatter <code>name</code> to lowercase <code>kebab-case</code>.</td>
+            </tr>
+            <tr>
+              <td><code>skillops validate</code> fails with <code>LINK001</code></td>
+              <td><code>SKILL.md</code> links to a missing file under <code>scripts/</code> or <code>references/</code>.</td>
+              <td>Create the referenced file or fix the relative path inside <code>SKILL.md</code>.</td>
+            </tr>
+            <tr>
+              <td>Script fails inside agent sandbox</td>
+              <td>Helper script depends on uninstalled third-party packages or live internet.</td>
+              <td>Rewrite script using Python stdlib or document external CLI requirements clearly.</td>
+            </tr>
+            <tr>
+              <td>Context window fills up fast</td>
+              <td>Too much reference prose stuffed directly into <code>SKILL.md</code>.</td>
+              <td>Run <code>skillops inspect</code>; move long checklists into <code>references/</code> (&lt;500 lines in <code>SKILL.md</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUICK REFERENCE CHEAT SHEETS -->
+    <section id="cheatsheets" class="spread spread-reference">
+      <div class="spread-inner">
+        <div class="spread-header">
+          <span class="spread-kicker">Back Matter — Color-Coded Quick Reference</span>
+          <span class="spread-page-num">p. 74</span>
+        </div>
+        <h2>Quick Reference Cheat Sheets</h2>
+
+        <div class="cols-3">
+          <div class="col-card theme-blue">
+            <h3 class="accent-text">SKILL.md Spec (Blue)</h3>
+            <p><strong>Required Frontmatter:</strong></p>
+            <ul>
+              <li><code>name:</code> kebab-case, &le;64 chars</li>
+              <li><code>description:</code> &le;1024 chars, includes <em>Use when</em> + <em>Don't use for</em></li>
+            </ul>
+            <p><strong>Standard Folders:</strong></p>
+            <ul>
+              <li><code>SKILL.md</code> — Core runbook</li>
+              <li><code>scripts/</code> — Deterministic code</li>
+              <li><code>references/</code> — Deep docs</li>
+              <li><code>assets/</code> — Templates</li>
+            </ul>
+          </div>
+
+          <div class="col-card theme-pink">
+            <h3 class="accent-text">SkillOps CLI (Pink)</h3>
+            <ul>
+              <li><code>skillops init &lt;name&gt;</code> — Scaffold</li>
+              <li><code>skillops validate skills/</code> — Lint &amp; audit</li>
+              <li><code>skillops inspect &lt;dir&gt;</code> — Token budget</li>
+              <li><code>skillops route "&lt;prompt&gt;"</code> — Test triggers</li>
+              <li><code>skillops run &lt;dir&gt; -- &lt;args&gt;</code> — Run script</li>
+              <li><code>pytest -v</code> — Verify all tests</li>
+            </ul>
+          </div>
+
+          <div class="col-card theme-grey">
+            <h3 class="accent-text">Ship &amp; Monetize (Grey)</h3>
+            <ul>
+              <li><code>skillops package &lt;dir&gt; --out dist</code></li>
+              <li>Add GitHub CI (<code>.github/workflows/ci.yml</code>)</li>
+              <li>Tag SemVer: <code>git tag -a v1.0.0</code></li>
+              <li>Add topics: <code>agent-skills</code>, <code>skill-md</code></li>
+              <li>Open core free &rarr; Paid pack / API / Enterprise</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="scripts/book.js"></script>
+</body>
+</html>
